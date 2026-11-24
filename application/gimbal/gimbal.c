@@ -221,6 +221,14 @@ static float yaw_wrap(float d)
     return d;
 }
 
+/* 把角度差折到 ±180（世界航向用）：累计角到 ±36000 会跳，差值必须先折 */
+static float yaw_wrap180(float d)
+{
+    while (d >  180.0f) d -= 360.0f;
+    while (d < -180.0f) d += 360.0f;
+    return d;
+}
+
 /* 枪口相对车头的夹角 α（度，-180 ~ +180）
  * 逆时针（俯视）为正，即 α>0 表示枪口偏向车头左侧 */
 volatile float RC_GunAngle = 0.0f;
@@ -247,9 +255,17 @@ float RC_Yaw_Control(uint8_t online, float stick)
         S_Yaw_I     = 0.0f;
         S_Yaw_Ready = (uint8_t)((online != 0u) && (fresh != 0u));
         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重新锁 */
+#if (GM_YAW_WORLD_FRAME == 1)
+        S_Psi_Ref   = (float)INS_WorldYaw;   /* 世界系：恢复瞬间按当前朝向重新接管 */
+#else
         S_Psi_Ref   = 0.0f;
+#endif
         S_Hold_I    = 0.0f;
-        RC_YawRef    = S_Yaw_Ref;
+#if (GM_YAW_WORLD_FRAME == 1)
+        RC_YawRef   = S_Psi_Ref;             /* 镜像：世界目标角（度） */
+#else
+        RC_YawRef   = S_Yaw_Ref;
+#endif
         RC_YawErr    = 0.0f;
         RC_YawRpmDes = 0.0f;
         RC_YawVolt   = 0.0f;
@@ -257,8 +273,47 @@ float RC_Yaw_Control(uint8_t online, float stick)
         return 0.0f;
     }
 
-    /* ① 摇杆 → 目标角增量（松杆保持），沿用原开环手感 */
+        /* ① 摇杆 → 目标角增量（松杆保持），沿用原开环手感 */
     d_ref      = GM6020_SIGN * GM_YAW_STICK_RATE * stick * 0.001f;
+
+#if (GM_YAW_WORLD_FRAME == 1)
+    /* === 世界系位置环：目标是世界航向，反馈是 INS_WorldYaw ===
+     * 只换反馈量；下面“位置 P → 速度 PI → 斜坡”一行未动。
+     * 目标不随底盘转动而移动 = 守住世界朝向，因此不再需要“稳向块”。 */
+    {
+        float alpha_deg;
+        float w_chassis;
+
+        S_Psi_Ref += d_ref * (360.0f / 8192.0f);            /* counts/ms → deg */
+        if (S_Psi_Ref >  36000.0f) S_Psi_Ref -= 72000.0f;   /* 与 INS_WorldYaw 同域折返 */
+        if (S_Psi_Ref < -36000.0f) S_Psi_Ref += 72000.0f;
+
+        if (d_ref == 0.0f) {
+            S_Yaw_I = 0.0f;                                  /* 松杆不攒积分 */
+        }
+
+        /* 姿态没就绪（Mahony 预热 1 s）时 WorldYaw 恒 0，不能拿它当反馈：
+         * 否则摇杆推出去就是“追一个不动的假目标”，枪口会一直转。 */
+        if (INS_AhrsReady == 0u) {
+            S_Psi_Ref = (float)INS_WorldYaw;
+        }
+
+        /* 关节软限位：世界系下目标可以无限涨，用 α 兜底（滑环够长可放大此值） */
+        alpha_deg = RC_GetOffsetAngle();
+        if ((alpha_deg > GM_YAW_JOINT_LIMIT_DEG) || (alpha_deg < -GM_YAW_JOINT_LIMIT_DEG)) {
+            S_Psi_Ref = (float)INS_WorldYaw;
+        }
+
+        /* 误差：度 → counts 量纲，沿用原 KP，标定工作量最小 */
+        err = yaw_wrap180(S_Psi_Ref - (float)INS_WorldYaw) * GM_YAW_COUNT_PER_DEG;
+
+        /* 底盘转速前馈：抵掉“被底盘拖走”的稳态滞后（否则 140°/s 时落后约 8°） */
+        w_chassis = (float)INS_WorldYawRate - 6.0f * (float)gim6020.rpm;
+        hold_rate = -w_chassis;                              /* 复用下面 ×(1/6) 通道：deg/s → rpm */
+
+        RC_YawRef = S_Psi_Ref;                               /* 镜像：世界目标角（度） */
+    }
+#else
     S_Yaw_Ref += d_ref;
 
     /* ①.2 松杆就不攒积分
@@ -274,7 +329,7 @@ float RC_Yaw_Control(uint8_t online, float stick)
      * （对象是 ω 不是角度，不构成第二个积分器，不会像上次那样自激），
      * 稳态把残差压到 0；条件积分 + 限幅，防止长时间旋转把积分灌满。 */
     {
-        /*通过计算枪口角速度与摇杆控制的速度比较来尽速速度补偿*/
+        /*通过计算枪口角速度与摇杆控制的速度比较来进行速度补偿*/
         float wz_ms  = GM_YAW_HOLD_SIGN * -(float)INS_Gyro[0] * 57.2957795f;  /* 枪口世界角速度 deg/s */
         float wz_cmd = d_ref * 1000.0f / GM_YAW_COUNT_PER_DEG;               /* 操作手要的关节角速度 deg/s */
        
@@ -290,7 +345,7 @@ float RC_Yaw_Control(uint8_t online, float stick)
             } else if (rate < -GM_YAW_HOLD_RATE_MAX) 
             {
                 rate = -GM_YAW_HOLD_RATE_MAX;
-            } else 
+            } else  
             {
               S_Hold_I = pitch_clamp(S_Hold_I + GM_YAW_HOLD_KI * wz_err * 0.001f,
                        -GM_YAW_HOLD_RATE_MAX, GM_YAW_HOLD_RATE_MAX);
@@ -312,6 +367,8 @@ float RC_Yaw_Control(uint8_t online, float stick)
 
     /* ② 位置 P + 速度前馈 */
     err   = yaw_wrap(S_Yaw_Ref - cur);
+    RC_YawRef = S_Yaw_Ref;
+#endif
 
     /* ②.5 到位清零积分
      * 防止震荡*/
@@ -347,8 +404,7 @@ float RC_Yaw_Control(uint8_t online, float stick)
     }
     volt = pitch_clamp(GM_YAW_SPD_KP * err_v + S_Yaw_I , -GM_YAW_VOLT_MAX, GM_YAW_VOLT_MAX);
 
-    /* 调试镜像 */
-    RC_YawRef    = S_Yaw_Ref;
+    /* 调试镜像（RC_YawRef 已在上面按参考系分别赋值） */
     RC_YawErr    = err;
     RC_YawRpmDes = rpm_d;
     RC_YawVolt   = volt;

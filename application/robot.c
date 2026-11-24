@@ -15,7 +15,7 @@
 #include "bsp_can.h"
 #include <string.h>
 #include <math.h>
-
+#include "gimbal.h" 
 /* 最近一次 RC_Control_Task 算出的各轮归一化目标（调试用，可在调试器里看） */
 float RC_WheelOut[MECANUM_WHEEL_NUM] = {0};
 
@@ -79,7 +79,7 @@ static void RC_Fric_Step(uint8_t online, int16_t *fric_l, int16_t *fric_r);
  * Ozone 里读 RC_BuildTag，必须等于下面这个值；读出来是 0/乱数 = 挂的 ELF 与芯片
  * 固件不是同一版（地址全错位，Watch 里所有变量读数都不可信）。
  * 每次改了全局变量布局/新增变量就把后 4 位改一下，方便确认。 */
-volatile uint32_t RC_BuildTag = 0x1117235Eu;   /* 0x…5E = 2026-11-21 拨杆自动判定改为 RC_SW_SWAP 编译期固定 */
+volatile uint32_t RC_BuildTag = 0x1117235Fu;   /* 0x…5F = 2026-11-24 yaw 世界系位置环 + 松杆泄放/驻车 */
 /* ------------------------------------------------------------------ */
 /* 控制任务：1kHz 调用一次                                              */
 /*   摇杆 → 归一化 → 麦轮混控(含斜坡) → 限幅 → CAN 电流指令              */
@@ -108,9 +108,10 @@ void RC_Control_Task(void)
 
         /* 版本指纹：每拍写入常量（同时保证该变量不被 --gc-sections 回收）。
          * Watch 读到的值 ≠ 0x1117235E → 挂的 ELF 与芯片固件不是同一版，其余读数全部不可信 */
-        RC_BuildTag = 0x1117235Eu;
+        RC_BuildTag = 0x1117235Fu;
     }
 
+    //使用右拨杆进行使能
 #if (RC_ENABLE_SW_POS != 0)
   #if (RC_ENABLE_USE_LEFT)
     #define RC_ARM_SW   (RC_Data.S_Left)
@@ -129,8 +130,8 @@ void RC_Control_Task(void)
     uint8_t follow_on = 0u;
     uint8_t spin_mode = 0u;
 #else
-    static uint8_t  S_Sw_Prev = 0u;
-    static uint16_t S_Sw_Cnt  = 0u;
+    static uint8_t  S_Sw_Prev = 0u;   //上一拍的拨杆位置
+    static uint16_t S_Sw_Cnt  = 0u;   //相同位置计数  用于对拨杆位置判断 
 
     uint8_t sw_now = (uint8_t)RC_ARM_SW;
 
@@ -156,7 +157,7 @@ void RC_Control_Task(void)
             spin_mode = 1u;
         }
     }
-
+      //对陀螺进行判定
     /* 没有陀螺就没有稳向：此时跟随会变成"自己一直转"，宁可不跟 */
     if (INS_Ready == 0u) follow_on = 0u;
 
@@ -177,11 +178,6 @@ void RC_Control_Task(void)
 
     uint8_t enabled = 0u;
 
-    /* 使能门：拨杆到位/失联恢复后必须“连续保持 RC_ENABLE_DELAY_MS”才放行。
-     * 旧版是 if/else 两拍写法，有一个实实在在的 bug：
-     *   enabled 第一次为真的那一拍只记录起始时刻，**当拍并没有清 enabled**，
-     *   于是电机先拿满指令、下一拍才被门挡住 → 手感是“点一下、停 100ms、再上电”。
-     * 现在改成显式三态机，等待期一定输出 0，且等待期内只要条件掉一次就重新计时。 */
     {
         static uint8_t  S_En_State = RC_EN_WAIT;
         static uint32_t S_En_Since = 0u;
@@ -227,25 +223,7 @@ void RC_Control_Task(void)
         RC_EnableMs    = (S_En_State == RC_EN_ARMING) ? (now - S_En_Since) : 0u;
     }
 
-    /* ---- CAN2 RX 活性看门狗（2026-11-18 加，2026-11-19 改判据）----
-     * 底盘四轮 + yaw 全在 CAN2，五个节点每个 1kHz 反馈。实测出现过整条 CAN2
-     * 静默 337 秒不恢复：唯一能解释“死透且无人再试”的软件路径 = Bus-Off 回调里
-     * Stop+Start 万一没救回来（ISR 内重启 HAL 状态机有竞态），控制器就永远卡在
-     * CCCR.INIT，而全工程没有任何代码会再试第二次。
-     *
-     * 判据用 yaw 6020 的反馈时间戳 gim6020.last_tick（每收到一帧 0x205 就更新），
-     * 不再依赖“帧数计数器”——计数器删掉了看门狗也不会跟着失效：
-     *   - 距上一帧 >= 20ms → Stop + FDCAN2_Start 重启一次
-     *   - 之后每 100ms 再试一次，直到恢复
-     *   - RC_Can2RestartCnt 计数留证：重启后立刻恢复 = 卡死确系软件；
-     *     重启多少次都没用 = 总线物理上真的死了（回头查硬件）
-     *   - 上电后必须先见过至少一帧（last_tick != 0）且已使能才启用，
-     *     避免台架上不带电调时不停空转重启 */
-    {
-        /* 最近一次收到 CAN2 任意节点反馈的时刻：五个节点（四轮 + yaw）取最新。
-         * 只要还有一个节点在回帧，就说明总线是活的，不重启——否则单个节点
-         * 掉线（或某个 C620 拨码跳到 ID5 冒充 0x205）会让我们每秒重启十次总线，
-         * 反而把好好的四轮打断。 */
+ {
         uint32_t last_rx = gim6020.last_tick;
 
         for (uint8_t i = 0u; i < MECANUM_WHEEL_NUM; i++)
@@ -392,27 +370,15 @@ void RC_Control_Task(void)
 
     RC_Fric_Step(online, &fric_l, &fric_r);
 
-    /* ⑤ 安全开关：yaw / pitch / 摩擦轮 全部清零 */
-#if GM_SAFE_NO_OUTPUT
-    volt   = 0.0f;
-    volt_p = 0.0f;
-    fric_l = 0;
-    fric_r = 0;
-#endif
+    
     S_Yaw_Volt_Prev = volt;     /* ★ 记下本拍输出，下一拍才能继续爬（斜坡状态在阶段 3） */
     RC_YawVoltOut = volt;       /* 斜坡之后的真实发送值（RC_YawVolt 是斜坡之前） */
 
     /* ⑥ 发送：CAN2 = 底盘四轮 + yaw；CAN1 = 摩擦轮 + pitch */
-#if (FRIC_USE_CAN1)
-  #if (MECANUM_WHEEL_NUM == 4)
     DJ3508_Send_I_Can2(raw[0], raw[1], raw[2], raw[3]); /* CAN2：四轮 0x200 槽位全用 */
- 
-  #endif
     DJ6020_Send_V_Can2((int16_t)volt, 0);       /* CAN2：yaw ID1 */
     DJ3508_Send_Can1(fric_l, fric_r);           /* CAN1：摩擦轮 ID2 / ID3 */
     DJ6020_Send_Can1((int16_t)volt_p);          /* CAN1：pitch ID2 */
-
-#endif
 }
 
 
@@ -429,6 +395,10 @@ static uint16_t S_Wheel_Miss[MECANUM_WHEEL_NUM];
 static uint32_t S_Wheel_Seen[MECANUM_WHEEL_NUM];
 static uint16_t S_Wheel_Ok[MECANUM_WHEEL_NUM];
 static uint8_t  S_Wheel_Lost[MECANUM_WHEEL_NUM];
+
+/* 松杆泄放 / 驻车状态（2026-11-24）：见 rc_dbus.h 的 RC_WHEEL_PARK_* 注释 */
+static uint16_t S_Wheel_StopCnt = 0u;
+static uint8_t  S_Wheel_Park    = 0u;
 
 static void RC_Wheel_Step(uint8_t mix_state, uint8_t follow_on, uint8_t spin_mode,
                           int16_t *raw)
@@ -568,6 +538,64 @@ static void RC_Wheel_Step(uint8_t mix_state, uint8_t follow_on, uint8_t spin_mod
     }
     else {
 
+      /* --- 松杆识别：混控四路输出都接近 0 才算“没给指令” ---
+       * 跟随/小陀螺下 spin 是环算出来的、会一直有小量，所以判据放在混控输出上 */
+      uint8_t cmd_idle = 1u;
+      uint8_t all_slow = 1u;
+
+      for (uint8_t i = 0; i < MECANUM_WHEEL_NUM; i++)
+      {
+          if (wheel_abs(RC_WheelOut[i]) > RC_WHEEL_IDLE_NORM) cmd_idle = 0u;
+          if (wheel_abs((float)dj_wheel[i].rpm) > RC_WHEEL_PARK_RPM) all_slow = 0u;
+      }
+
+      /* ① 积分泄放：松杆瞬间还欠着约 1.5 A，靠 KI*err 卸载只有 0.6 A/s、要 2.5 s；
+       *    这里每拍乘 0.95（τ≈20 ms），车立刻开始真正减速 */
+      if ((cmd_idle != 0u) && (S_Wheel_Park == 0u))
+      {
+          for (uint8_t i = 0; i < MECANUM_WHEEL_NUM; i++)
+          {
+              S_Wheel_I[i] *= RC_WHEEL_I_BLEED;
+              if (wheel_abs(S_Wheel_I[i]) < 0.01f) S_Wheel_I[i] = 0.0f;
+          }
+      }
+
+      /* ② 驻车：无指令 + 四轮都慢，持续 200 ms → 断电流、清积分，不让 PI 在零速附近抖 */
+      if ((cmd_idle != 0u) && (all_slow != 0u))
+      {
+          if (S_Wheel_StopCnt < RC_WHEEL_PARK_MS) S_Wheel_StopCnt++;
+          if (S_Wheel_StopCnt >= RC_WHEEL_PARK_MS) S_Wheel_Park = 1u;
+      }
+      else
+      {
+          S_Wheel_StopCnt = 0u;
+          S_Wheel_Park    = 0u;
+      }
+
+      if (S_Wheel_Park != 0u)
+      {
+          uint8_t rolling = 0u;
+          for (uint8_t i = 0; i < MECANUM_WHEEL_NUM; i++)
+          {
+              if (wheel_abs((float)dj_wheel[i].rpm) > RC_WHEEL_PARK_EXIT_RPM) rolling = 1u;
+          }
+          if (rolling != 0u)
+          {
+              S_Wheel_Park    = 0u;      /* 溜车了：交回 PI 去拉 */
+              S_Wheel_StopCnt = 0u;
+          }
+          else
+          {
+              for (uint8_t i = 0; i < MECANUM_WHEEL_NUM; i++)
+              {
+                  S_Wheel_I[i]   = 0.0f;
+                  raw[i]         = 0;
+                  RC_WheelRef[i] = 0.0f;
+              }
+              return;                     /* 驻车：四轮断电 */
+          }
+      }
+
       for(uint8_t i = 0; i < MECANUM_WHEEL_NUM; i++)
      {
        if(RC_WHEEL_FAULT_ISOLATE == 1 && (fault_mask & (uint8_t)(1u << i)))
@@ -610,9 +638,7 @@ static void RC_Yaw_Step(uint32_t now, uint8_t online, uint8_t spin_mode, float *
     float v = (spin_mode != 0u) ? RC_Yaw_Spin_Control(online, gim)
                                    : RC_Yaw_Control(online, gim);
 
-    /* ① 反馈超时 / 遥控离线 → 断电（没有反馈就等于没有限位）
-     *    ★每次断电都留下“为什么”：原因码 + 历史最大反馈年龄 + 历史最大转速，
-     *      不再靠 Watch 猜（Watch 在故障瞬间的读数不可信，教训见 2026-11-17 排查记录） */
+  //安全判断
     uint8_t yaw_kill     = 0u;
     uint8_t kill_reason  = 0u;
 
@@ -688,7 +714,7 @@ static void RC_Fric_Step(uint8_t online, int16_t *out_l, int16_t *out_r)
 #else
     uint8_t fric_sw = (RC_Data.S_Right == FRIC_ENABLE_SW);
 #endif
-
+       //判断在线与获取归一化
     float fric_tgt = (online && fric_sw) ? FRIC_CURRENT_A : 0.0f;
 
     if (dj_motor[1].temp > FRIC_TEMP_LIMIT || dj_motor[2].temp > FRIC_TEMP_LIMIT)

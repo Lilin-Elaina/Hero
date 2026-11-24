@@ -34,9 +34,18 @@
 #define RC_WHEEL_I_MAX         1.5f       /*积分只做静差微调，封顶1.5A*/
 
 #define RC_WHEEL_STOP_KP       0.004f     /*回中制动比例项 A/rpm：输出=-STOP_KP*rpm，恒逆实测转速*/
-#define RC_WHEEL_STOP_KP0      0.6f       /*回中制动恒定项 A：低速段比例项太小，靠它把最后几十 rpm 刹住*/
+#define RC_WHEEL_STOP_KP0      1.5f       /*回中制动恒定项 A：低速段比例项太小，靠它把最后几十 rpm 刹住*/
 #define RC_WHEEL_STOP_A        3.5f       /*回中制动限流A*/
 #define RC_WHEEL_STOP_QUIET_RPM 6.0f      /*轮速低于此值才撤掉制动电流（原来是 50，空中会一直漂）*/
+
+/* ---- 松杆泄放与驻车（2026-11-24）：治“松杆后积分还在推车” ----
+ * 现象：跟随平移 7 s 后松杆，车还要蹭 2~3 s。
+ * 根因：速度环积分攒到 1.5 A，靠 KI*err 卸载只有 0.6 A/s，要 2.5 s 才放完。 */
+#define RC_WHEEL_IDLE_NORM      0.02f  /* 混控四路输出都小于此值 → 视为“没给指令” */
+#define RC_WHEEL_I_BLEED        0.95f  /* 每拍乘此系数：≈50 ms 泄到 0（只在无指令时生效） */
+#define RC_WHEEL_PARK_MS        200u   /* 无指令 + 四轮都慢，持续这么久才进“驻车” */
+#define RC_WHEEL_PARK_RPM       30.0f  /* 驻车判据：四轮 |rpm| 全部低于此值 */
+#define RC_WHEEL_PARK_EXIT_RPM  60.0f  /* 溜车超过此转速立刻退出驻车，交回 PI */
 
 #define RC_WHEEL_FEEDBACK_MS   200u        /*兜底：超过这么久没反馈就判失联（原 100，撞一下线束抖就会误隔离）*/
 #define RC_WHEEL_TEMP_LIMIT    75u        /*温控值，超过这个温度就不输出电流*/
@@ -204,6 +213,13 @@ extern volatile uint32_t RC_EnableMs;      /* 计时中已等了多少 ms */
 #define GM_YAW_ARRIVE_CNT   30.0f        /* 到位判定：位置误差 counts（30≈1.3°） */
 #define GM_YAW_ARRIVE_RPM   15.0f        /* 到位判定：转速 rpm，两条同时满足就清积分 */
 #define GM_YAW_VOLT_MAX     18000.0f     /* 电压限幅 */
+
+/* ---- yaw 位置环的参考系（2026-11-24）----
+ * 0 = 车体系：反馈用编码器关节角（gim6020.angle），世界守向靠“稳向块”挪目标角。
+ * 1 = 世界系：反馈用 INS_WorldYaw，目标是世界航向；稳向块整段不参与。
+ *     ★换的只是反馈量，执行链（位置 P → 速度 PI → 斜坡）一行没动。 */
+#define GM_YAW_WORLD_FRAME  1
+#define GM_YAW_JOINT_LIMIT_DEG  170.0f   /* 世界系下的关节软限位（度）：超了就放弃追击，目标跟随当前 */
 
 /* ---- 枪口系平移（阶段 3/4）----
  *  ALIGN = 云台正对车头时 gim6020.angle 的读数（2026-11-13 实测 = 100）
