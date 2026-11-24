@@ -380,14 +380,22 @@ float RC_Yaw_Control(uint8_t online, float stick)
     {
         /* D 项单独限幅：不封顶的话 250 rpm × 0.6 = 150 rpm，占满 RPM_MAX 的 60%，
          * 减速段 D 项一直满舵，冲过目标再被拉回 —— 就是"来回拟合"的根源（2026-11-13 结论） */
+        float d_term;
+
 #if (GM_YAW_WORLD_FRAME == 1)
         /* ★世界系下阻尼必须用“世界转速”，不能用关节转速：
          *   关节 rpm = (ω_枪口 − ω_底盘)/6。松杆后跟随环立刻把底盘甩到 140°/s，
          *   关节被反拖成 −23 rpm，可枪口在世界里其实没动 → D 项把它当成“枪口在转”，
          *   反手推一把 → 回摆。遥操作角度越大，α 越大、底盘甩得越猛，这一脚越重。 */
-        float d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * ((float)INS_WorldYawRate / 6.0f);
+        {
+            /* 机械阻力正反不对称（红线/滑环/轴承预紧），两个方向各用一个 KD */
+            float w_rpm = (float)INS_WorldYawRate / 6.0f;
+            float kd    = (w_rpm < 0.0f) ? GM_YAW_ANG_KD_NEG : GM_YAW_ANG_KD;
+
+            d_term = -GM_YAW_POS_DIR * kd * w_rpm;
+        }
 #else
-        float d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * (float)gim6020.rpm;
+        d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * (float)gim6020.rpm;
 #endif
 
         if (d_term >  GM_YAW_ANG_D_MAX) d_term =  GM_YAW_ANG_D_MAX;

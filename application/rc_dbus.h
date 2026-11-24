@@ -207,9 +207,14 @@ extern volatile uint32_t RC_EnableMs;      /* 计时中已等了多少 ms */
 #define GM_YAW_STICK_RATE   5000.0f      /* 满杆目标角速度 counts/s ≈ 220°/s */
 #define GM_YAW_ANG_KP       0.12f        /* 位置 P：rpm / count（诊断后从 0 恢复）
                                           * 100 counts 误差 → 12 rpm 目标，够顶住静摩擦 */
-#define GM_YAW_ANG_KD       0.45f        /* 位置 D：rpm / rpm（2026-11-24 0.20→0.45）
+#define GM_YAW_ANG_KD       0.55f        /* 位置 D：rpm / rpm（2026-11-24 0.20→0.45→0.55）
                                           * 0.20 时 36.6 rpm 只换到 7.3 rpm 预判制动，等于全速撞到
-                                          * 目标附近才开始减速 → 大角度松杆回摆。0.45 提前收油 */
+                                          * 目标附近才开始减速；0.45 治好了顺时针，逆时针还差一点
+                                          * （机械正反阻力不对称，见 GM_YAW_ANG_KD_NEG）
+                                          * 世界系下阻尼取的是 INS_WorldYawRate，不是关节 rpm */
+#define GM_YAW_ANG_KD_NEG   0.55f        /* 反向（负世界转速）单独用这个：机械不对称就在这里补。
+                                          * 顺时针干净、逆时针还摆 → 把这里加大到 0.65；
+                                          * 反之缩小。两边一样时保持与上面相等 */
 #define GM_YAW_ANG_D_MAX    100.0f       /* D 项单独限幅：±100 rpm（仍是 RPM_MAX 的 40%），
                                           * 太小会把上一条的预判量削掉 */
 #define GM_YAW_RPM_MAX      250.0f       /* 目标转速限幅 */
