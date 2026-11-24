@@ -192,7 +192,11 @@ extern volatile uint32_t RC_EnableMs;      /* 计时中已等了多少 ms */
                                           * 单帧毛刺（别的节点顶 0x205 名）由 DJ_Motor.c 的
                                           * |rpm|>600 整帧过滤 + 这里的去抖共同挡住，不再每拍断电 */
 #define GM_RPM_KICK_MS   10u             /* 超速去抖：连续这么多个 1ms 拍都超才真正断电 */
-#define GM_VOLT_SLEW     200.0f          /* 斜坡：每 1ms 电压最多变化这么多 */
+#define GM_VOLT_SLEW     200.0f          /* 斜坡：每 1ms 电压最多变化这么多（加大出力时用） */
+#define GM_VOLT_SLEW_FAST 1200.0f        /* 收油/换向时用：刹车不能排在斜坡后面。
+                                          * 松杆那一刻要从 +3440 掉到 -13000：
+                                          * 200/ms 需要 83 ms，期间还按 220°/s 往前走 → 冲 10° 再摆回；
+                                          * 1200/ms 只要 14 ms。 */
 
 /* ---- 云台 yaw 角度闭环（2026-11-13 实测标定后启用）----
  *  实测：逆时针（俯视）= gim6020.angle 增大 = gim6020.rpm 为正
@@ -203,9 +207,11 @@ extern volatile uint32_t RC_EnableMs;      /* 计时中已等了多少 ms */
 #define GM_YAW_STICK_RATE   5000.0f      /* 满杆目标角速度 counts/s ≈ 220°/s */
 #define GM_YAW_ANG_KP       0.12f        /* 位置 P：rpm / count（诊断后从 0 恢复）
                                           * 100 counts 误差 → 12 rpm 目标，够顶住静摩擦 */
-#define GM_YAW_ANG_KD       0.20f        /* 位置 D：rpm / rpm（原 0.60 在 250 rpm 时算出 150 rpm，
-                                          * 直接吃掉 RPM_MAX 的 60%，等于减速段一直满舵 → 冲过再回来）*/
-#define GM_YAW_ANG_D_MAX    40.0f        /* D 项单独限幅：±40 rpm 封顶，防止大转速时 D 项饱和 */
+#define GM_YAW_ANG_KD       0.45f        /* 位置 D：rpm / rpm（2026-11-24 0.20→0.45）
+                                          * 0.20 时 36.6 rpm 只换到 7.3 rpm 预判制动，等于全速撞到
+                                          * 目标附近才开始减速 → 大角度松杆回摆。0.45 提前收油 */
+#define GM_YAW_ANG_D_MAX    100.0f       /* D 项单独限幅：±100 rpm（仍是 RPM_MAX 的 40%），
+                                          * 太小会把上一条的预判量削掉 */
 #define GM_YAW_RPM_MAX      250.0f       /* 目标转速限幅 */
 #define GM_YAW_SPD_KP       300.0f       /* 速度 P：电压 / rpm */
 #define GM_YAW_SPD_KI       0.0f         /* 速度 I：★诊断配置置 0（原 80），测完再按需加回 */

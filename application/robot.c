@@ -79,7 +79,7 @@ static void RC_Fric_Step(uint8_t online, int16_t *fric_l, int16_t *fric_r);
  * Ozone 里读 RC_BuildTag，必须等于下面这个值；读出来是 0/乱数 = 挂的 ELF 与芯片
  * 固件不是同一版（地址全错位，Watch 里所有变量读数都不可信）。
  * 每次改了全局变量布局/新增变量就把后 4 位改一下，方便确认。 */
-volatile uint32_t RC_BuildTag = 0x1117235Fu;   /* 0x…5F = 2026-11-24 yaw 世界系位置环 + 松杆泄放/驻车 */
+volatile uint32_t RC_BuildTag = 0x11172360u;   /* 0x…60 = 2026-11-24 世界系位置环 + 松杆驻车 + yaw 刹车 A+B */
 /* ------------------------------------------------------------------ */
 /* 控制任务：1kHz 调用一次                                              */
 /*   摇杆 → 归一化 → 麦轮混控(含斜坡) → 限幅 → CAN 电流指令              */
@@ -108,7 +108,7 @@ void RC_Control_Task(void)
 
         /* 版本指纹：每拍写入常量（同时保证该变量不被 --gc-sections 回收）。
          * Watch 读到的值 ≠ 0x1117235E → 挂的 ELF 与芯片固件不是同一版，其余读数全部不可信 */
-        RC_BuildTag = 0x1117235Fu;
+        RC_BuildTag = 0x11172360u;
     }
 
     //使用右拨杆进行使能
@@ -695,8 +695,19 @@ static void RC_Yaw_Step(uint32_t now, uint8_t online, uint8_t spin_mode, float *
         v      = 0.0f;
         S_Yaw_Volt_Prev = 0.0f;       /* 恢复时从 0 重新往上爬 */
     } else {
-        if (v > S_Yaw_Volt_Prev + GM_VOLT_SLEW) v = S_Yaw_Volt_Prev + GM_VOLT_SLEW;
-        if (v < S_Yaw_Volt_Prev - GM_VOLT_SLEW) v = S_Yaw_Volt_Prev - GM_VOLT_SLEW;
+        /* 斜坡不对称（2026-11-24）：
+         *   加大出力（同号且 |v| 变大）→ 慢档，防扭矩冲击；
+         *   收油（|v| 变小）或换向（异号）→ 快档。
+         * 松杆那一刻 v 从 +3440 跳到 -13000，走慢档要 83 ms 才变负，
+         * 期间枪口仍以 220°/s 前进 ≈10° → 就是我们看到的“回摆”。 */
+        float   v_abs     = (v < 0.0f) ? -v : v;
+        float   pv_abs    = (S_Yaw_Volt_Prev < 0.0f) ? -S_Yaw_Volt_Prev : S_Yaw_Volt_Prev;
+        uint8_t reversing = ((v * S_Yaw_Volt_Prev) < 0.0f) ? 1u : 0u;
+        uint8_t releasing = (v_abs <= pv_abs) ? 1u : 0u;
+        float   slew      = ((reversing != 0u) || (releasing != 0u)) ? GM_VOLT_SLEW_FAST : GM_VOLT_SLEW;
+
+        if (v > S_Yaw_Volt_Prev + slew) v = S_Yaw_Volt_Prev + slew;
+        if (v < S_Yaw_Volt_Prev - slew) v = S_Yaw_Volt_Prev - slew;
     }
     RC_YawSpinOut = v;       /* 实发电压（斜坡之后），小陀螺环的积分回算用它 */
 
