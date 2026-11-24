@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 1
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
   36 0004 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
   37 0008 00D4     		bmi	.L5
   38              	.LVL1:
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 2
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 2
 
 
   39              	.L2:
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
   77              	.LVL6:
   78              	.L7:
   37:application/gimbal/gimbal.c ****     if (d < -max_step) d = -max_step;
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 3
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 3
 
 
   79              		.loc 1 37 5 is_stmt 1 view .LVU12
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
   65:application/gimbal/gimbal.c **** 
   66:application/gimbal/gimbal.c **** 
   67:application/gimbal/gimbal.c ****     float cur = (float)gim_pitch.angle;  /*获取当前角*/
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 4
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 4
 
 
   68:application/gimbal/gimbal.c ****     float rpm = GM_PITCH_RPM_SIGN * (float)gim_pitch.rpm;  //获取当前转速
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  122:application/gimbal/gimbal.c ****           pitch_abs(rpm)        <  GM_PITCH_CATCH_RPM &&
  123:application/gimbal/gimbal.c ****           pitch_abs(cur - home) <= 60.0f)
  124:application/gimbal/gimbal.c ****     {
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 5
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 5
 
 
  125:application/gimbal/gimbal.c ****        S_Ref  = home;
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  179:application/gimbal/gimbal.c **** volt = pitch_clamp(GM_PITCH_SPD_KP* err + S_I + GM_PITCH_GRAV_FF, -GM_PITCH_VOLT_MAX,GM_PITCH_VOLT_
  180:application/gimbal/gimbal.c **** 
  181:application/gimbal/gimbal.c ****     /* 软墙：距离边界 soft 以内，把"往外推"的力按比例衰减到 0，
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 6
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 6
 
 
  182:application/gimbal/gimbal.c ****        避免"出力/不出力"每毫秒硬切换导致的高频起振 */
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  124 000a DFED0B7A 		vldr.32	s15, .L15+4
  125 000e B4EEE70A 		vcmpe.f32	s0, s15
  126 0012 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 7
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 7
 
 
  127 0016 F4DC     		bgt	.L12
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  175              	.LVL14:
  176              	.L18:
  177              		.loc 1 227 14 is_stmt 1 discriminator 1 view .LVU34
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 8
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 8
 
 
  178 000a DFED0B7A 		vldr.32	s15, .L22+4
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  227              		.loc 1 26 8 is_stmt 0 view .LVU43
  228 0008 F4EEE07A 		vcmpe.f32	s15, s1
  229 000c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 9
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 9
 
 
  230 0010 01D4     		bmi	.L25
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  279              		.loc 1 44 5 is_stmt 1 view .LVU50
   45:application/gimbal/gimbal.c ****     static uint8_t  S_Stage = 0;        /*状态*/
  280              		.loc 1 45 5 view .LVU51
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 10
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 10
 
 
   46:application/gimbal/gimbal.c ****     static uint8_t   S_Homed   = 0;     /*是否回中*/
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  318              		.cfi_restore 83
  319              		.cfi_restore 80
  320              		.cfi_restore 81
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 11
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 11
 
 
  321              		.cfi_def_cfa_offset 16
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  360              		.loc 1 72 65 discriminator 1 view .LVU83
  361 0052 412B     		cmp	r3, #65
  362 0054 00F2EC80 		bhi	.L30
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 12
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 12
 
 
   74:application/gimbal/gimbal.c ****         cur < (float)GM_PITCH_ANGLE_MIN ||
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  404 00b4 B4EEE70A 		vcmpe.f32	s0, s15
  405 00b8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  406 00bc 00F3AE81 		bgt	.L56
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 13
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 13
 
 
  407              	.L32:
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  444 00ec DFEDA27A 		vldr.32	s15, .L74+56
  445 00f0 20EE270A 		vmul.f32	s0, s0, s15
  144:application/gimbal/gimbal.c **** 
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 14
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 14
 
 
  446              		.loc 1 144 13 view .LVU114
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  159:application/gimbal/gimbal.c **** 
  487              		.loc 1 159 42 view .LVU128
  488 0138 DFED907A 		vldr.32	s15, .L74+60
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 15
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 15
 
 
  489 013c 28EE278A 		vmul.f32	s16, s16, s15
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  528 017a 93ED009A 		vldr.32	s18, [r3]
  529 017e 38EE89AA 		vadd.f32	s20, s17, s18
  168:application/gimbal/gimbal.c **** 
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 16
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 16
 
 
  530              		.loc 1 168 6 view .LVU144
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  175:application/gimbal/gimbal.c **** S_I = pitch_clamp(S_I, -GM_PITCH_I_MAX,GM_PITCH_I_MAX);
  573              		.loc 1 175 5 view .LVU156
  574 01dc 39EE080A 		vadd.f32	s0, s18, s16
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 17
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 17
 
 
  575 01e0 5B4C     		ldr	r4, .L74+16
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
   78:application/gimbal/gimbal.c ****         S_I     = 0.0f;
  616              		.loc 1 78 9 is_stmt 1 view .LVU170
   78:application/gimbal/gimbal.c ****         S_I     = 0.0f;
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 18
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 18
 
 
  617              		.loc 1 78 17 is_stmt 0 view .LVU171
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  655 025e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
  100:application/gimbal/gimbal.c ****     return 0.0f;
  656              		.loc 1 100 13 view .LVU188
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 19
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 19
 
 
  657 0260 2BB9     		cbnz	r3, .L57
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  698              	.LVL55:
  119:application/gimbal/gimbal.c **** 
  699              		.loc 1 119 13 discriminator 1 view .LVU202
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 20
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 20
 
 
  700 02a0 84ED000A 		vstr.32	s0, [r4]
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  740 02f4 2C4B     		ldr	r3, .L74+104
  741 02f6 0022     		movs	r2, #0
  742 02f8 1A60     		str	r2, [r3]
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 21
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 21
 
 
  743 02fa 00E7     		b	.L37
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  781 0328 B5EEC00A 		vcmpe.f32	s0, #0
  782 032c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  783 0330 7FF775AE 		ble	.L27
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 22
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 22
 
 
  192:application/gimbal/gimbal.c ****     }
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  194:application/gimbal/gimbal.c ****     {
  833              		.loc 1 194 30 discriminator 1 view .LVU237
  834 03d0 B5EEC00A 		vcmpe.f32	s0, #0
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 23
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 23
 
 
  835 03d4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  875 041c 1FED170A 		vldr.32	s0, .L74+132
  876 0420 FDE5     		b	.L27
  877              		.cfi_endproc
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 24
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 24
 
 
  878              	.LFE149:
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  241:application/gimbal/gimbal.c ****     return d;
  924              		.loc 1 241 5 is_stmt 1 view .LVU262
  242:application/gimbal/gimbal.c **** }
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 25
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 25
 
 
  925              		.loc 1 242 1 is_stmt 0 view .LVU263
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  246:application/gimbal/gimbal.c ****     /* 反馈超时等同离线：目标/积分/接管状态一起清，恢复后按当时的实际
  247:application/gimbal/gimbal.c ****      * （否则会拿最后一帧的旧角度当目标，恢复瞬间被拽一下） */
  248:application/gimbal/gimbal.c ****     const uint8_t fresh = ((BSP_Now() - gim6020.last_tick) <= GM_FEEDBACK_TIMEOUT_MS) ? 1u : 0u;
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 26
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 26
 
 
  978              		.loc 1 248 5 is_stmt 1 view .LVU269
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  271:application/gimbal/gimbal.c ****         RC_YawVolt   = 0.0f;
  272:application/gimbal/gimbal.c ****         RC_YawI      = S_Yaw_I;
  273:application/gimbal/gimbal.c ****         return 0.0f;
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 27
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 27
 
 
  274:application/gimbal/gimbal.c ****     }
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  1048 0090 F4EEC77A 		vcmpe.f32	s15, s14
  1049 0094 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1050 0098 05D5     		bpl	.L87
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 28
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 28
 
 
  1051              		.loc 1 289 36 is_stmt 1 discriminator 1 view .LVU297
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  1091 00d0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1092 00d4 06DC     		bgt	.L91
  1093              		.loc 1 303 50 discriminator 1 view .LVU313
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 29
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 29
 
 
  1094 00d6 DFED927A 		vldr.32	s15, .L114+52
@@ -1720,25 +1720,25 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  1122              		.loc 1 311 9 is_stmt 1 view .LVU321
  1123              		.loc 1 311 21 is_stmt 0 view .LVU322
  1124 0108 874B     		ldr	r3, .L114+60
- 1125 010a 93ED007A 		vldr.32	s14, [r3]
+ 1125 010a D3ED007A 		vldr.32	s15, [r3]
  1126              		.loc 1 311 68 view .LVU323
  1127 010e 774B     		ldr	r3, .L114
  1128 0110 5B88     		ldrh	r3, [r3, #2]
  1129 0112 1BB2     		sxth	r3, r3
- 1130 0114 07EE903A 		vmov	s15, r3	@ int
+ 1130 0114 07EE103A 		vmov	s14, r3	@ int
  1131              		.loc 1 311 54 view .LVU324
- 1132 0118 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1132 0118 B8EEC77A 		vcvt.f32.s32	s14, s14
  1133              		.loc 1 311 52 view .LVU325
  1134 011c F1EE086A 		vmov.f32	s13, #6.0e+0
- 1135 0120 67EEA67A 		vmul.f32	s15, s15, s13
+ 1135 0120 27EE267A 		vmul.f32	s14, s14, s13
  1136              		.loc 1 311 19 view .LVU326
- 1137 0124 37EE677A 		vsub.f32	s14, s14, s15
+ 1137 0124 77EEC77A 		vsub.f32	s15, s15, s14
  1138              	.LVL77:
  312:application/gimbal/gimbal.c ****         hold_rate = -w_chassis;                              /* 复用下面 ×(1/6) 通道：deg/s
  1139              		.loc 1 312 9 is_stmt 1 view .LVU327
  1140              		.loc 1 312 19 is_stmt 0 view .LVU328
- 1141 0128 F1EE476A 		vneg.f32	s13, s14
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 30
+ 1141 0128 B1EE677A 		vneg.f32	s14, s15
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 30
 
 
  1142              	.LVL78:
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  361:application/gimbal/gimbal.c ****         {
  362:application/gimbal/gimbal.c ****             S_Hold_I = 0.0f;   /* 不转就清积分，免得残留偏置让关节自己慢慢爬 *
  363:application/gimbal/gimbal.c ****         }
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 31
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 31
 
 
  364:application/gimbal/gimbal.c ****     }
@@ -1816,603 +1816,607 @@ ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccG
  1148              		.loc 1 375 5 is_stmt 1 view .LVU331
  1149              		.loc 1 375 8 is_stmt 0 view .LVU332
  1150 0132 F3EE0E7A 		vmov.f32	s15, #3.0e+1
- 1151 0136 F4EEE78A 		vcmpe.f32	s17, s15
- 1152 013a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1153 013e 14D5     		bpl	.L94
- 1154              		.loc 1 375 35 discriminator 1 view .LVU333
- 1155 0140 FBEE0E7A 		vmov.f32	s15, #-3.0e+1
- 1156 0144 F4EEE78A 		vcmpe.f32	s17, s15
- 1157 0148 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1158 014c 0DDD     		ble	.L94
+ 1151              	.LVL79:
+ 1152              		.loc 1 375 8 view .LVU333
+ 1153 0136 F4EEE78A 		vcmpe.f32	s17, s15
+ 1154 013a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1155 013e 14D5     		bpl	.L94
+ 1156              		.loc 1 375 35 discriminator 1 view .LVU334
+ 1157 0140 FBEE0E7A 		vmov.f32	s15, #-3.0e+1
+ 1158 0144 F4EEE78A 		vcmpe.f32	s17, s15
+ 1159 0148 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1160 014c 0DDD     		ble	.L94
  376:application/gimbal/gimbal.c ****         (gim6020.rpm < GM_YAW_ARRIVE_RPM) && (gim6020.rpm > -GM_YAW_ARRIVE_RPM)) {
- 1159              		.loc 1 376 17 view .LVU334
- 1160 014e 674B     		ldr	r3, .L114
- 1161 0150 5B88     		ldrh	r3, [r3, #2]
- 1162 0152 1BB2     		sxth	r3, r3
+ 1161              		.loc 1 376 17 view .LVU335
+ 1162 014e 674B     		ldr	r3, .L114
+ 1163 0150 5B88     		ldrh	r3, [r3, #2]
+ 1164 0152 1BB2     		sxth	r3, r3
  375:application/gimbal/gimbal.c ****         (gim6020.rpm < GM_YAW_ARRIVE_RPM) && (gim6020.rpm > -GM_YAW_ARRIVE_RPM)) {
- 1163              		.loc 1 375 65 discriminator 2 view .LVU335
- 1164 0154 0E2B     		cmp	r3, #14
- 1165 0156 08DC     		bgt	.L94
- 1166              		.loc 1 376 54 view .LVU336
- 1167 0158 644B     		ldr	r3, .L114
- 1168 015a 5B88     		ldrh	r3, [r3, #2]
- 1169 015c 1BB2     		sxth	r3, r3
- 1170              		.loc 1 376 43 view .LVU337
- 1171 015e 13F10E0F 		cmn	r3, #14
- 1172 0162 02DB     		blt	.L94
+ 1165              		.loc 1 375 65 discriminator 2 view .LVU336
+ 1166 0154 0E2B     		cmp	r3, #14
+ 1167 0156 08DC     		bgt	.L94
+ 1168              		.loc 1 376 54 view .LVU337
+ 1169 0158 644B     		ldr	r3, .L114
+ 1170 015a 5B88     		ldrh	r3, [r3, #2]
+ 1171 015c 1BB2     		sxth	r3, r3
+ 1172              		.loc 1 376 43 view .LVU338
+ 1173 015e 13F10E0F 		cmn	r3, #14
+ 1174 0162 02DB     		blt	.L94
  377:application/gimbal/gimbal.c ****         S_Yaw_I = 0.0f;
- 1173              		.loc 1 377 9 is_stmt 1 view .LVU338
- 1174              		.loc 1 377 17 is_stmt 0 view .LVU339
- 1175 0164 6A4B     		ldr	r3, .L114+36
- 1176 0166 0022     		movs	r2, #0
- 1177 0168 1A60     		str	r2, [r3]	@ float
- 1178              	.L94:
- 1179              	.LBB5:
+ 1175              		.loc 1 377 9 is_stmt 1 view .LVU339
+ 1176              		.loc 1 377 17 is_stmt 0 view .LVU340
+ 1177 0164 6A4B     		ldr	r3, .L114+36
+ 1178 0166 0022     		movs	r2, #0
+ 1179 0168 1A60     		str	r2, [r3]	@ float
+ 1180              	.L94:
+ 1181              	.LBB5:
  378:application/gimbal/gimbal.c ****     }
  379:application/gimbal/gimbal.c **** 
  380:application/gimbal/gimbal.c ****     {
  381:application/gimbal/gimbal.c ****         /* D 项单独限幅：不封顶的话 250 rpm × 0.6 = 150 rpm，占满 RPM_MAX 的 60%，
  382:application/gimbal/gimbal.c ****          * 减速段 D 项一直满舵，冲过目标再被拉回 —— 就是"来回拟合"的根
- 383:application/gimbal/gimbal.c ****         float d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * (float)gim6020.rpm;
- 1180              		.loc 1 383 9 is_stmt 1 view .LVU340
- 1181              		.loc 1 383 72 is_stmt 0 view .LVU341
- 1182 016a 604B     		ldr	r3, .L114
- 1183 016c 5B88     		ldrh	r3, [r3, #2]
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 32
+ 383:application/gimbal/gimbal.c **** #if (GM_YAW_WORLD_FRAME == 1)
+ 384:application/gimbal/gimbal.c ****         /* ★世界系下阻尼必须用“世界转速”，不能用关节转速：
+ 385:application/gimbal/gimbal.c ****          *   关节 rpm = (ω_枪口 − ω_底盘)/6。松杆后跟随环立刻把底盘甩到 140
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 32
 
 
- 1184 016e 1BB2     		sxth	r3, r3
- 1185 0170 07EE903A 		vmov	s15, r3	@ int
- 1186              		.loc 1 383 58 view .LVU342
- 1187 0174 F8EEE77A 		vcvt.f32.s32	s15, s15
- 1188              		.loc 1 383 15 view .LVU343
- 1189 0178 9FED6D7A 		vldr.32	s14, .L114+68
- 1190              	.LVL79:
- 1191              		.loc 1 383 15 view .LVU344
- 1192 017c 67EE877A 		vmul.f32	s15, s15, s14
- 1193              	.LVL80:
- 384:application/gimbal/gimbal.c **** 
- 385:application/gimbal/gimbal.c ****         if (d_term >  GM_YAW_ANG_D_MAX) d_term =  GM_YAW_ANG_D_MAX;
- 1194              		.loc 1 385 9 is_stmt 1 view .LVU345
- 1195              		.loc 1 385 12 is_stmt 0 view .LVU346
- 1196 0180 9FED6C7A 		vldr.32	s14, .L114+72
- 1197 0184 F4EEC77A 		vcmpe.f32	s15, s14
- 1198 0188 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1199 018c 35DC     		bgt	.L103
- 386:application/gimbal/gimbal.c ****         if (d_term < -GM_YAW_ANG_D_MAX) d_term = -GM_YAW_ANG_D_MAX;
- 1200              		.loc 1 386 9 is_stmt 1 view .LVU347
- 1201              		.loc 1 386 12 is_stmt 0 view .LVU348
- 1202 018e 9FED6A7A 		vldr.32	s14, .L114+76
- 1203 0192 F4EEC77A 		vcmpe.f32	s15, s14
- 1204 0196 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1205 019a 30D5     		bpl	.L97
- 1206              		.loc 1 386 48 discriminator 1 view .LVU349
- 1207 019c DFED667A 		vldr.32	s15, .L114+76
- 1208              	.LVL81:
- 1209              		.loc 1 386 48 discriminator 1 view .LVU350
- 1210 01a0 2DE0     		b	.L97
- 1211              	.LVL82:
- 1212              	.L102:
- 1213              		.loc 1 386 48 discriminator 1 view .LVU351
- 1214              	.LBE5:
+ 386:application/gimbal/gimbal.c ****          *   关节被反拖成 −23 rpm，可枪口在世界里其实没动 → D 项把它当成
+ 387:application/gimbal/gimbal.c ****          *   反手推一把 → 回摆。遥操作角度越大，α 越大、底盘甩得越猛，
+ 388:application/gimbal/gimbal.c ****         float d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * ((float)INS_WorldYawRate / 6.0f);
+ 1182              		.loc 1 388 9 is_stmt 1 view .LVU341
+ 1183              		.loc 1 388 59 is_stmt 0 view .LVU342
+ 1184 016a 6F4B     		ldr	r3, .L114+60
+ 1185 016c 93ED006A 		vldr.32	s12, [r3]
+ 1186              		.loc 1 388 83 view .LVU343
+ 1187 0170 F1EE087A 		vmov.f32	s15, #6.0e+0
+ 1188 0174 C6EE276A 		vdiv.f32	s13, s12, s15
+ 1189              		.loc 1 388 15 view .LVU344
+ 1190 0178 DFED6D7A 		vldr.32	s15, .L114+68
+ 1191 017c 66EEA76A 		vmul.f32	s13, s13, s15
+ 1192              	.LVL80:
+ 389:application/gimbal/gimbal.c **** #else
+ 390:application/gimbal/gimbal.c ****         float d_term = -GM_YAW_POS_DIR * GM_YAW_ANG_KD * (float)gim6020.rpm;
+ 391:application/gimbal/gimbal.c **** #endif
+ 392:application/gimbal/gimbal.c **** 
+ 393:application/gimbal/gimbal.c ****         if (d_term >  GM_YAW_ANG_D_MAX) d_term =  GM_YAW_ANG_D_MAX;
+ 1193              		.loc 1 393 9 is_stmt 1 view .LVU345
+ 1194              		.loc 1 393 12 is_stmt 0 view .LVU346
+ 1195 0180 DFED6C7A 		vldr.32	s15, .L114+72
+ 1196 0184 F4EEE76A 		vcmpe.f32	s13, s15
+ 1197 0188 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1198 018c 35DC     		bgt	.L103
+ 394:application/gimbal/gimbal.c ****         if (d_term < -GM_YAW_ANG_D_MAX) d_term = -GM_YAW_ANG_D_MAX;
+ 1199              		.loc 1 394 9 is_stmt 1 view .LVU347
+ 1200              		.loc 1 394 12 is_stmt 0 view .LVU348
+ 1201 018e DFED6A7A 		vldr.32	s15, .L114+76
+ 1202 0192 F4EEE76A 		vcmpe.f32	s13, s15
+ 1203 0196 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1204 019a 30D5     		bpl	.L97
+ 1205              		.loc 1 394 48 discriminator 1 view .LVU349
+ 1206 019c DFED666A 		vldr.32	s13, .L114+76
+ 1207              	.LVL81:
+ 1208              		.loc 1 394 48 discriminator 1 view .LVU350
+ 1209 01a0 2DE0     		b	.L97
+ 1210              	.LVL82:
+ 1211              	.L102:
+ 1212              		.loc 1 394 48 discriminator 1 view .LVU351
+ 1213              	.LBE5:
  248:application/gimbal/gimbal.c ****     float d_ref, err, rpm_d, err_v, volt;
- 1215              		.loc 1 248 19 discriminator 2 view .LVU352
- 1216 01a2 0022     		movs	r2, #0
- 1217 01a4 41E7     		b	.L81
- 1218              	.LVL83:
- 1219              	.L82:
+ 1214              		.loc 1 248 19 discriminator 2 view .LVU352
+ 1215 01a2 0022     		movs	r2, #0
+ 1216 01a4 41E7     		b	.L81
+ 1217              	.LVL83:
+ 1218              	.L82:
  254:application/gimbal/gimbal.c ****         S_Yaw_I     = 0.0f;
- 1220              		.loc 1 254 9 is_stmt 1 view .LVU353
+ 1219              		.loc 1 254 9 is_stmt 1 view .LVU353
  254:application/gimbal/gimbal.c ****         S_Yaw_I     = 0.0f;
- 1221              		.loc 1 254 21 is_stmt 0 view .LVU354
- 1222 01a6 654B     		ldr	r3, .L114+80
- 1223 01a8 83ED008A 		vstr.32	s16, [r3]
+ 1220              		.loc 1 254 21 is_stmt 0 view .LVU354
+ 1221 01a6 654B     		ldr	r3, .L114+80
+ 1222 01a8 83ED008A 		vstr.32	s16, [r3]
  255:application/gimbal/gimbal.c ****         S_Yaw_Ready = (uint8_t)((online != 0u) && (fresh != 0u));
- 1224              		.loc 1 255 9 is_stmt 1 view .LVU355
+ 1223              		.loc 1 255 9 is_stmt 1 view .LVU355
  255:application/gimbal/gimbal.c ****         S_Yaw_Ready = (uint8_t)((online != 0u) && (fresh != 0u));
- 1225              		.loc 1 255 21 is_stmt 0 view .LVU356
- 1226 01ac 9FED640A 		vldr.32	s0, .L114+84
- 1227 01b0 574B     		ldr	r3, .L114+36
- 1228 01b2 83ED000A 		vstr.32	s0, [r3]
- 256:application/gimbal/gimbal.c ****         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重�
- 1229              		.loc 1 256 9 is_stmt 1 view .LVU357
- 256:application/gimbal/gimbal.c ****         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重�
- 1230              		.loc 1 256 48 is_stmt 0 view .LVU358
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 33
+ 1224              		.loc 1 255 21 is_stmt 0 view .LVU356
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 33
 
 
- 1231 01b6 002C     		cmp	r4, #0
- 1232 01b8 0CBF     		ite	eq
- 1233 01ba 0022     		moveq	r2, #0
- 1234 01bc 02F00102 		andne	r2, r2, #1
- 1235              	.LVL84:
+ 1225 01ac 9FED640A 		vldr.32	s0, .L114+84
+ 1226 01b0 574B     		ldr	r3, .L114+36
+ 1227 01b2 83ED000A 		vstr.32	s0, [r3]
  256:application/gimbal/gimbal.c ****         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重�
- 1236              		.loc 1 256 21 view .LVU359
- 1237 01c0 4B4B     		ldr	r3, .L114+4
- 1238 01c2 1A70     		strb	r2, [r3]
+ 1228              		.loc 1 256 9 is_stmt 1 view .LVU357
+ 256:application/gimbal/gimbal.c ****         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重�
+ 1229              		.loc 1 256 48 is_stmt 0 view .LVU358
+ 1230 01b6 002C     		cmp	r4, #0
+ 1231 01b8 0CBF     		ite	eq
+ 1232 01ba 0022     		moveq	r2, #0
+ 1233 01bc 02F00102 		andne	r2, r2, #1
+ 1234              	.LVL84:
+ 256:application/gimbal/gimbal.c ****         S_Psi_Deg   = 0.0f;          /* 航向是相对量，离线时整段作废，恢复后重�
+ 1235              		.loc 1 256 21 view .LVU359
+ 1236 01c0 4B4B     		ldr	r3, .L114+4
+ 1237 01c2 1A70     		strb	r2, [r3]
  257:application/gimbal/gimbal.c **** #if (GM_YAW_WORLD_FRAME == 1)
- 1239              		.loc 1 257 9 is_stmt 1 view .LVU360
+ 1238              		.loc 1 257 9 is_stmt 1 view .LVU360
  257:application/gimbal/gimbal.c **** #if (GM_YAW_WORLD_FRAME == 1)
- 1240              		.loc 1 257 21 is_stmt 0 view .LVU361
- 1241 01c4 5F4B     		ldr	r3, .L114+88
- 1242 01c6 83ED000A 		vstr.32	s0, [r3]
+ 1239              		.loc 1 257 21 is_stmt 0 view .LVU361
+ 1240 01c4 5F4B     		ldr	r3, .L114+88
+ 1241 01c6 83ED000A 		vstr.32	s0, [r3]
  259:application/gimbal/gimbal.c **** #else
- 1243              		.loc 1 259 9 is_stmt 1 view .LVU362
+ 1242              		.loc 1 259 9 is_stmt 1 view .LVU362
  259:application/gimbal/gimbal.c **** #else
- 1244              		.loc 1 259 21 is_stmt 0 view .LVU363
- 1245 01ca 534B     		ldr	r3, .L114+44
- 1246 01cc 1B68     		ldr	r3, [r3]	@ float
- 1247 01ce 4C4A     		ldr	r2, .L114+20
- 1248 01d0 1360     		str	r3, [r2]	@ float
+ 1243              		.loc 1 259 21 is_stmt 0 view .LVU363
+ 1244 01ca 534B     		ldr	r3, .L114+44
+ 1245 01cc 1B68     		ldr	r3, [r3]	@ float
+ 1246 01ce 4C4A     		ldr	r2, .L114+20
+ 1247 01d0 1360     		str	r3, [r2]	@ float
  263:application/gimbal/gimbal.c **** #if (GM_YAW_WORLD_FRAME == 1)
- 1249              		.loc 1 263 9 is_stmt 1 view .LVU364
+ 1248              		.loc 1 263 9 is_stmt 1 view .LVU364
  263:application/gimbal/gimbal.c **** #if (GM_YAW_WORLD_FRAME == 1)
- 1250              		.loc 1 263 21 is_stmt 0 view .LVU365
- 1251 01d2 5D4A     		ldr	r2, .L114+92
- 1252 01d4 82ED000A 		vstr.32	s0, [r2]
+ 1249              		.loc 1 263 21 is_stmt 0 view .LVU365
+ 1250 01d2 5D4A     		ldr	r2, .L114+92
+ 1251 01d4 82ED000A 		vstr.32	s0, [r2]
  265:application/gimbal/gimbal.c **** #else
- 1253              		.loc 1 265 9 is_stmt 1 view .LVU366
+ 1252              		.loc 1 265 9 is_stmt 1 view .LVU366
  265:application/gimbal/gimbal.c **** #else
- 1254              		.loc 1 265 21 is_stmt 0 view .LVU367
- 1255 01d8 544A     		ldr	r2, .L114+64
- 1256 01da 1360     		str	r3, [r2]	@ float
+ 1253              		.loc 1 265 21 is_stmt 0 view .LVU367
+ 1254 01d8 544A     		ldr	r2, .L114+64
+ 1255 01da 1360     		str	r3, [r2]	@ float
  269:application/gimbal/gimbal.c ****         RC_YawRpmDes = 0.0f;
- 1257              		.loc 1 269 9 is_stmt 1 view .LVU368
+ 1256              		.loc 1 269 9 is_stmt 1 view .LVU368
  269:application/gimbal/gimbal.c ****         RC_YawRpmDes = 0.0f;
- 1258              		.loc 1 269 22 is_stmt 0 view .LVU369
- 1259 01dc 5B4B     		ldr	r3, .L114+96
- 1260 01de 83ED000A 		vstr.32	s0, [r3]
+ 1257              		.loc 1 269 22 is_stmt 0 view .LVU369
+ 1258 01dc 5B4B     		ldr	r3, .L114+96
+ 1259 01de 83ED000A 		vstr.32	s0, [r3]
  270:application/gimbal/gimbal.c ****         RC_YawVolt   = 0.0f;
- 1261              		.loc 1 270 9 is_stmt 1 view .LVU370
+ 1260              		.loc 1 270 9 is_stmt 1 view .LVU370
  270:application/gimbal/gimbal.c ****         RC_YawVolt   = 0.0f;
- 1262              		.loc 1 270 22 is_stmt 0 view .LVU371
- 1263 01e2 5B4B     		ldr	r3, .L114+100
- 1264 01e4 83ED000A 		vstr.32	s0, [r3]
+ 1261              		.loc 1 270 22 is_stmt 0 view .LVU371
+ 1262 01e2 5B4B     		ldr	r3, .L114+100
+ 1263 01e4 83ED000A 		vstr.32	s0, [r3]
  271:application/gimbal/gimbal.c ****         RC_YawI      = S_Yaw_I;
- 1265              		.loc 1 271 9 is_stmt 1 view .LVU372
+ 1264              		.loc 1 271 9 is_stmt 1 view .LVU372
  271:application/gimbal/gimbal.c ****         RC_YawI      = S_Yaw_I;
- 1266              		.loc 1 271 22 is_stmt 0 view .LVU373
- 1267 01e8 5A4B     		ldr	r3, .L114+104
- 1268 01ea 83ED000A 		vstr.32	s0, [r3]
- 272:application/gimbal/gimbal.c ****         return 0.0f;
- 1269              		.loc 1 272 9 is_stmt 1 view .LVU374
- 272:application/gimbal/gimbal.c ****         return 0.0f;
- 1270              		.loc 1 272 22 is_stmt 0 view .LVU375
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 34
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 34
 
 
- 1271 01ee 5A4B     		ldr	r3, .L114+108
- 1272 01f0 83ED000A 		vstr.32	s0, [r3]
+ 1265              		.loc 1 271 22 is_stmt 0 view .LVU373
+ 1266 01e8 5A4B     		ldr	r3, .L114+104
+ 1267 01ea 83ED000A 		vstr.32	s0, [r3]
+ 272:application/gimbal/gimbal.c ****         return 0.0f;
+ 1268              		.loc 1 272 9 is_stmt 1 view .LVU374
+ 272:application/gimbal/gimbal.c ****         return 0.0f;
+ 1269              		.loc 1 272 22 is_stmt 0 view .LVU375
+ 1270 01ee 5A4B     		ldr	r3, .L114+108
+ 1271 01f0 83ED000A 		vstr.32	s0, [r3]
  273:application/gimbal/gimbal.c ****     }
- 1273              		.loc 1 273 9 is_stmt 1 view .LVU376
- 1274              	.LVL85:
- 1275              	.L80:
- 387:application/gimbal/gimbal.c **** 
- 388:application/gimbal/gimbal.c ****         rpm_d = GM_YAW_POS_DIR * GM_YAW_ANG_KP * err
- 389:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
- 390:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
- 391:application/gimbal/gimbal.c ****               + d_term;
- 392:application/gimbal/gimbal.c ****     }
- 393:application/gimbal/gimbal.c ****     if (rpm_d >  GM_YAW_RPM_MAX) rpm_d =  GM_YAW_RPM_MAX;
- 394:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
+ 1272              		.loc 1 273 9 is_stmt 1 view .LVU376
+ 1273              	.LVL85:
+ 1274              	.L80:
  395:application/gimbal/gimbal.c **** 
- 396:application/gimbal/gimbal.c ****     /* ③ 速度 PI（条件积分 + 限幅） */
- 397:application/gimbal/gimbal.c ****     err_v = rpm_d - (float)gim6020.rpm;
- 398:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
- 399:application/gimbal/gimbal.c **** 
- 400:application/gimbal/gimbal.c ****     if ((volt < GM_YAW_VOLT_MAX) && (volt > -GM_YAW_VOLT_MAX)) 
- 401:application/gimbal/gimbal.c ****     {
- 402:application/gimbal/gimbal.c ****         S_Yaw_I += GM_YAW_SPD_KI * err_v * 0.001f;
- 403:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 404:application/gimbal/gimbal.c ****     }
- 405:application/gimbal/gimbal.c ****     volt = pitch_clamp(GM_YAW_SPD_KP * err_v + S_Yaw_I , -GM_YAW_VOLT_MAX, GM_YAW_VOLT_MAX);
- 406:application/gimbal/gimbal.c **** 
- 407:application/gimbal/gimbal.c ****     /* 调试镜像（RC_YawRef 已在上面按参考系分别赋值） */
- 408:application/gimbal/gimbal.c ****     RC_YawErr    = err;
- 409:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
- 410:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
- 411:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
- 412:application/gimbal/gimbal.c **** 
- 413:application/gimbal/gimbal.c ****     return volt;
- 414:application/gimbal/gimbal.c **** }
- 1276              		.loc 1 414 1 is_stmt 0 view .LVU377
- 1277 01f4 BDEC048B 		vldm	sp!, {d8-d9}
- 1278              	.LCFI7:
- 1279              		.cfi_remember_state
- 1280              		.cfi_restore 82
- 1281              		.cfi_restore 83
- 1282              		.cfi_restore 80
- 1283              		.cfi_restore 81
- 1284              		.cfi_def_cfa_offset 16
- 1285 01f8 38BD     		pop	{r3, r4, r5, pc}
- 1286              	.LVL86:
- 1287              	.L103:
- 1288              	.LCFI8:
- 1289              		.cfi_restore_state
- 1290              	.LBB6:
- 385:application/gimbal/gimbal.c ****         if (d_term < -GM_YAW_ANG_D_MAX) d_term = -GM_YAW_ANG_D_MAX;
- 1291              		.loc 1 385 48 discriminator 1 view .LVU378
- 1292 01fa DFED4E7A 		vldr.32	s15, .L114+72
- 1293              	.LVL87:
- 1294              	.L97:
- 388:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
- 1295              		.loc 1 388 9 is_stmt 1 view .LVU379
- 388:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 35
+ 396:application/gimbal/gimbal.c ****         rpm_d = GM_YAW_POS_DIR * GM_YAW_ANG_KP * err
+ 397:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
+ 398:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
+ 399:application/gimbal/gimbal.c ****               + d_term;
+ 400:application/gimbal/gimbal.c ****     }
+ 401:application/gimbal/gimbal.c ****     if (rpm_d >  GM_YAW_RPM_MAX) rpm_d =  GM_YAW_RPM_MAX;
+ 402:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
+ 403:application/gimbal/gimbal.c **** 
+ 404:application/gimbal/gimbal.c ****     /* ③ 速度 PI（条件积分 + 限幅） */
+ 405:application/gimbal/gimbal.c ****     err_v = rpm_d - (float)gim6020.rpm;
+ 406:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
+ 407:application/gimbal/gimbal.c **** 
+ 408:application/gimbal/gimbal.c ****     if ((volt < GM_YAW_VOLT_MAX) && (volt > -GM_YAW_VOLT_MAX)) 
+ 409:application/gimbal/gimbal.c ****     {
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I += GM_YAW_SPD_KI * err_v * 0.001f;
+ 411:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 412:application/gimbal/gimbal.c ****     }
+ 413:application/gimbal/gimbal.c ****     volt = pitch_clamp(GM_YAW_SPD_KP * err_v + S_Yaw_I , -GM_YAW_VOLT_MAX, GM_YAW_VOLT_MAX);
+ 414:application/gimbal/gimbal.c **** 
+ 415:application/gimbal/gimbal.c ****     /* 调试镜像（RC_YawRef 已在上面按参考系分别赋值） */
+ 416:application/gimbal/gimbal.c ****     RC_YawErr    = err;
+ 417:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
+ 418:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
+ 419:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
+ 420:application/gimbal/gimbal.c **** 
+ 421:application/gimbal/gimbal.c ****     return volt;
+ 422:application/gimbal/gimbal.c **** }
+ 1275              		.loc 1 422 1 is_stmt 0 view .LVU377
+ 1276 01f4 BDEC048B 		vldm	sp!, {d8-d9}
+ 1277              	.LCFI7:
+ 1278              		.cfi_remember_state
+ 1279              		.cfi_restore 82
+ 1280              		.cfi_restore 83
+ 1281              		.cfi_restore 80
+ 1282              		.cfi_restore 81
+ 1283              		.cfi_def_cfa_offset 16
+ 1284 01f8 38BD     		pop	{r3, r4, r5, pc}
+ 1285              	.LVL86:
+ 1286              	.L103:
+ 1287              	.LCFI8:
+ 1288              		.cfi_restore_state
+ 1289              	.LBB6:
+ 393:application/gimbal/gimbal.c ****         if (d_term < -GM_YAW_ANG_D_MAX) d_term = -GM_YAW_ANG_D_MAX;
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 35
 
 
- 1296              		.loc 1 388 48 is_stmt 0 view .LVU380
- 1297 01fe 9FED577A 		vldr.32	s14, .L114+112
- 1298 0202 28EE877A 		vmul.f32	s14, s17, s14
- 389:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
- 1299              		.loc 1 389 23 view .LVU381
- 1300 0206 9FED566A 		vldr.32	s12, .L114+116
- 1301 020a 28EE068A 		vmul.f32	s16, s16, s12
- 1302              	.LVL88:
- 389:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
- 1303              		.loc 1 389 33 view .LVU382
- 1304 020e DFED555A 		vldr.32	s11, .L114+120
- 1305 0212 88EE256A 		vdiv.f32	s12, s16, s11
- 389:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
- 1306              		.loc 1 389 15 view .LVU383
- 1307 0216 37EE068A 		vadd.f32	s16, s14, s12
- 390:application/gimbal/gimbal.c ****               + d_term;
- 1308              		.loc 1 390 27 view .LVU384
- 1309 021a 9FED537A 		vldr.32	s14, .L114+124
- 1310 021e 26EE877A 		vmul.f32	s14, s13, s14
- 390:application/gimbal/gimbal.c ****               + d_term;
- 1311              		.loc 1 390 15 view .LVU385
- 1312 0222 38EE078A 		vadd.f32	s16, s16, s14
- 388:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
- 1313              		.loc 1 388 15 view .LVU386
- 1314 0226 38EE278A 		vadd.f32	s16, s16, s15
- 1315              	.LVL89:
- 388:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
- 1316              		.loc 1 388 15 view .LVU387
- 1317              	.LBE6:
- 393:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
- 1318              		.loc 1 393 5 is_stmt 1 view .LVU388
- 393:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
- 1319              		.loc 1 393 8 is_stmt 0 view .LVU389
- 1320 022a DFED507A 		vldr.32	s15, .L114+128
- 1321              	.LVL90:
- 393:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
- 1322              		.loc 1 393 8 view .LVU390
- 1323 022e B4EEE78A 		vcmpe.f32	s16, s15
- 1324 0232 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1325 0236 09DC     		bgt	.L105
- 394:application/gimbal/gimbal.c **** 
- 1326              		.loc 1 394 5 is_stmt 1 view .LVU391
- 394:application/gimbal/gimbal.c **** 
- 1327              		.loc 1 394 8 is_stmt 0 view .LVU392
- 1328 0238 DFED4D7A 		vldr.32	s15, .L114+132
- 1329 023c B4EEE78A 		vcmpe.f32	s16, s15
- 1330 0240 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1331 0244 04D5     		bpl	.L98
- 394:application/gimbal/gimbal.c **** 
- 1332              		.loc 1 394 40 discriminator 1 view .LVU393
- 1333 0246 9FED4A8A 		vldr.32	s16, .L114+132
+ 1290              		.loc 1 393 48 discriminator 1 view .LVU378
+ 1291 01fa DFED4E6A 		vldr.32	s13, .L114+72
+ 1292              	.LVL87:
+ 1293              	.L97:
+ 396:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
+ 1294              		.loc 1 396 9 is_stmt 1 view .LVU379
+ 396:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
+ 1295              		.loc 1 396 48 is_stmt 0 view .LVU380
+ 1296 01fe DFED577A 		vldr.32	s15, .L114+112
+ 1297 0202 68EEA77A 		vmul.f32	s15, s17, s15
+ 397:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
+ 1298              		.loc 1 397 23 view .LVU381
+ 1299 0206 9FED566A 		vldr.32	s12, .L114+116
+ 1300 020a 28EE068A 		vmul.f32	s16, s16, s12
+ 1301              	.LVL88:
+ 397:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
+ 1302              		.loc 1 397 33 view .LVU382
+ 1303 020e DFED555A 		vldr.32	s11, .L114+120
+ 1304 0212 88EE256A 		vdiv.f32	s12, s16, s11
+ 397:application/gimbal/gimbal.c ****               + hold_rate * (1.0f / 6.0f)   /* deg/s → rpm：稳向的速度前馈 */
+ 1305              		.loc 1 397 15 view .LVU383
+ 1306 0216 37EE868A 		vadd.f32	s16, s15, s12
+ 398:application/gimbal/gimbal.c ****               + d_term;
+ 1307              		.loc 1 398 27 view .LVU384
+ 1308 021a DFED537A 		vldr.32	s15, .L114+124
+ 1309 021e 67EE277A 		vmul.f32	s15, s14, s15
+ 398:application/gimbal/gimbal.c ****               + d_term;
+ 1310              		.loc 1 398 15 view .LVU385
+ 1311 0222 38EE278A 		vadd.f32	s16, s16, s15
+ 396:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
+ 1312              		.loc 1 396 15 view .LVU386
+ 1313 0226 38EE268A 		vadd.f32	s16, s16, s13
+ 1314              	.LVL89:
+ 396:application/gimbal/gimbal.c ****               + d_ref * 1000.0f / 136.53f
+ 1315              		.loc 1 396 15 view .LVU387
+ 1316              	.LBE6:
+ 401:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
+ 1317              		.loc 1 401 5 is_stmt 1 view .LVU388
+ 401:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
+ 1318              		.loc 1 401 8 is_stmt 0 view .LVU389
+ 1319 022a DFED507A 		vldr.32	s15, .L114+128
+ 1320 022e B4EEE78A 		vcmpe.f32	s16, s15
+ 1321 0232 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1322 0236 09DC     		bgt	.L105
+ 402:application/gimbal/gimbal.c **** 
+ 1323              		.loc 1 402 5 is_stmt 1 view .LVU390
+ 402:application/gimbal/gimbal.c **** 
+ 1324              		.loc 1 402 8 is_stmt 0 view .LVU391
+ 1325 0238 DFED4D7A 		vldr.32	s15, .L114+132
+ 1326 023c B4EEE78A 		vcmpe.f32	s16, s15
+ 1327 0240 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1328 0244 04D5     		bpl	.L98
+ 402:application/gimbal/gimbal.c **** 
+ 1329              		.loc 1 402 40 discriminator 1 view .LVU392
+ 1330 0246 9FED4A8A 		vldr.32	s16, .L114+132
+ 1331              	.LVL90:
+ 402:application/gimbal/gimbal.c **** 
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 36
+
+
+ 1332              		.loc 1 402 40 discriminator 1 view .LVU393
+ 1333 024a 01E0     		b	.L98
  1334              	.LVL91:
- 394:application/gimbal/gimbal.c **** 
- 1335              		.loc 1 394 40 discriminator 1 view .LVU394
- 1336 024a 01E0     		b	.L98
- 1337              	.LVL92:
- 1338              	.L105:
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 36
+ 1335              	.L105:
+ 401:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
+ 1336              		.loc 1 401 40 discriminator 1 view .LVU394
+ 1337 024c 9FED478A 		vldr.32	s16, .L114+128
+ 1338              	.LVL92:
+ 1339              	.L98:
+ 405:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
+ 1340              		.loc 1 405 5 is_stmt 1 view .LVU395
+ 405:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
+ 1341              		.loc 1 405 35 is_stmt 0 view .LVU396
+ 1342 0250 264B     		ldr	r3, .L114
+ 1343 0252 5B88     		ldrh	r3, [r3, #2]
+ 1344 0254 1BB2     		sxth	r3, r3
+ 1345 0256 07EE903A 		vmov	s15, r3	@ int
+ 405:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
+ 1346              		.loc 1 405 21 view .LVU397
+ 1347 025a F8EEE77A 		vcvt.f32.s32	s15, s15
+ 405:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
+ 1348              		.loc 1 405 11 view .LVU398
+ 1349 025e 78EE677A 		vsub.f32	s15, s16, s15
+ 1350              	.LVL93:
+ 406:application/gimbal/gimbal.c **** 
+ 1351              		.loc 1 406 5 is_stmt 1 view .LVU399
+ 406:application/gimbal/gimbal.c **** 
+ 1352              		.loc 1 406 27 is_stmt 0 view .LVU400
+ 1353 0262 9FED449A 		vldr.32	s18, .L114+136
+ 1354 0266 27EE899A 		vmul.f32	s18, s15, s18
+ 406:application/gimbal/gimbal.c **** 
+ 1355              		.loc 1 406 35 view .LVU401
+ 1356 026a 294B     		ldr	r3, .L114+36
+ 1357 026c 93ED000A 		vldr.32	s0, [r3]
+ 406:application/gimbal/gimbal.c **** 
+ 1358              		.loc 1 406 11 view .LVU402
+ 1359 0270 39EE007A 		vadd.f32	s14, s18, s0
+ 1360              	.LVL94:
+ 408:application/gimbal/gimbal.c ****     {
+ 1361              		.loc 1 408 5 is_stmt 1 view .LVU403
+ 408:application/gimbal/gimbal.c ****     {
+ 1362              		.loc 1 408 8 is_stmt 0 view .LVU404
+ 1363 0274 DFED406A 		vldr.32	s13, .L114+140
+ 1364              	.LVL95:
+ 408:application/gimbal/gimbal.c ****     {
+ 1365              		.loc 1 408 8 view .LVU405
+ 1366 0278 B4EEE67A 		vcmpe.f32	s14, s13
+ 1367 027c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1368 0280 1BD5     		bpl	.L99
+ 408:application/gimbal/gimbal.c ****     {
+ 1369              		.loc 1 408 34 discriminator 1 view .LVU406
+ 1370 0282 DFED3E6A 		vldr.32	s13, .L114+144
+ 1371 0286 B4EEE67A 		vcmpe.f32	s14, s13
+ 1372 028a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1373 028e 14DD     		ble	.L99
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1374              		.loc 1 410 9 is_stmt 1 view .LVU407
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 37
 
 
- 393:application/gimbal/gimbal.c ****     if (rpm_d < -GM_YAW_RPM_MAX) rpm_d = -GM_YAW_RPM_MAX;
- 1339              		.loc 1 393 40 discriminator 1 view .LVU395
- 1340 024c 9FED478A 		vldr.32	s16, .L114+128
- 1341              	.LVL93:
- 1342              	.L98:
- 397:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
- 1343              		.loc 1 397 5 is_stmt 1 view .LVU396
- 397:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
- 1344              		.loc 1 397 35 is_stmt 0 view .LVU397
- 1345 0250 264B     		ldr	r3, .L114
- 1346 0252 5B88     		ldrh	r3, [r3, #2]
- 1347 0254 1BB2     		sxth	r3, r3
- 1348 0256 07EE903A 		vmov	s15, r3	@ int
- 397:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
- 1349              		.loc 1 397 21 view .LVU398
- 1350 025a F8EEE77A 		vcvt.f32.s32	s15, s15
- 397:application/gimbal/gimbal.c ****     volt  = GM_YAW_SPD_KP * err_v + S_Yaw_I;
- 1351              		.loc 1 397 11 view .LVU399
- 1352 025e 78EE677A 		vsub.f32	s15, s16, s15
- 1353              	.LVL94:
- 398:application/gimbal/gimbal.c **** 
- 1354              		.loc 1 398 5 is_stmt 1 view .LVU400
- 398:application/gimbal/gimbal.c **** 
- 1355              		.loc 1 398 27 is_stmt 0 view .LVU401
- 1356 0262 9FED449A 		vldr.32	s18, .L114+136
- 1357 0266 27EE899A 		vmul.f32	s18, s15, s18
- 398:application/gimbal/gimbal.c **** 
- 1358              		.loc 1 398 35 view .LVU402
- 1359 026a 294B     		ldr	r3, .L114+36
- 1360 026c 93ED000A 		vldr.32	s0, [r3]
- 398:application/gimbal/gimbal.c **** 
- 1361              		.loc 1 398 11 view .LVU403
- 1362 0270 39EE007A 		vadd.f32	s14, s18, s0
- 1363              	.LVL95:
- 400:application/gimbal/gimbal.c ****     {
- 1364              		.loc 1 400 5 is_stmt 1 view .LVU404
- 400:application/gimbal/gimbal.c ****     {
- 1365              		.loc 1 400 8 is_stmt 0 view .LVU405
- 1366 0274 DFED406A 		vldr.32	s13, .L114+140
- 1367              	.LVL96:
- 400:application/gimbal/gimbal.c ****     {
- 1368              		.loc 1 400 8 view .LVU406
- 1369 0278 B4EEE67A 		vcmpe.f32	s14, s13
- 1370 027c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1371 0280 1BD5     		bpl	.L99
- 400:application/gimbal/gimbal.c ****     {
- 1372              		.loc 1 400 34 discriminator 1 view .LVU407
- 1373 0282 DFED3E6A 		vldr.32	s13, .L114+144
- 1374 0286 B4EEE67A 		vcmpe.f32	s14, s13
- 1375 028a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1376 028e 14DD     		ble	.L99
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1377              		.loc 1 402 9 is_stmt 1 view .LVU408
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1378              		.loc 1 402 34 is_stmt 0 view .LVU409
- 1379 0290 9FED2B7A 		vldr.32	s14, .L114+84
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1375              		.loc 1 410 34 is_stmt 0 view .LVU408
+ 1376 0290 9FED2B7A 		vldr.32	s14, .L114+84
+ 1377              	.LVL96:
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1378              		.loc 1 410 34 view .LVU409
+ 1379 0294 67EE877A 		vmul.f32	s15, s15, s14
  1380              	.LVL97:
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 37
-
-
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1381              		.loc 1 402 34 view .LVU410
- 1382 0294 67EE877A 		vmul.f32	s15, s15, s14
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1381              		.loc 1 410 42 view .LVU410
+ 1382 0298 9FED177A 		vldr.32	s14, .L114+12
  1383              	.LVL98:
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1384              		.loc 1 402 42 view .LVU411
- 1385 0298 9FED177A 		vldr.32	s14, .L114+12
- 1386              	.LVL99:
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1387              		.loc 1 402 42 view .LVU412
- 1388 029c 67EE877A 		vmul.f32	s15, s15, s14
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1389              		.loc 1 402 17 view .LVU413
- 1390 02a0 30EE270A 		vadd.f32	s0, s0, s15
- 1391              	.LVL100:
- 402:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
- 1392              		.loc 1 402 17 view .LVU414
- 1393 02a4 1C46     		mov	r4, r3
- 1394 02a6 83ED000A 		vstr.32	s0, [r3]
- 1395              	.LVL101:
- 403:application/gimbal/gimbal.c ****     }
- 1396              		.loc 1 403 9 is_stmt 1 view .LVU415
- 403:application/gimbal/gimbal.c ****     }
- 1397              		.loc 1 403 19 is_stmt 0 view .LVU416
- 1398 02aa 9FED351A 		vldr.32	s2, .L114+148
- 1399 02ae DFED350A 		vldr.32	s1, .L114+152
- 1400 02b2 FFF7FEFF 		bl	pitch_clamp
- 1401              	.LVL102:
- 403:application/gimbal/gimbal.c ****     }
- 1402              		.loc 1 403 17 discriminator 1 view .LVU417
- 1403 02b6 84ED000A 		vstr.32	s0, [r4]
- 1404              	.L99:
- 405:application/gimbal/gimbal.c **** 
- 1405              		.loc 1 405 5 is_stmt 1 view .LVU418
- 405:application/gimbal/gimbal.c **** 
- 1406              		.loc 1 405 12 is_stmt 0 view .LVU419
- 1407 02ba 154B     		ldr	r3, .L114+36
- 1408 02bc D3ED009A 		vldr.32	s19, [r3]
- 1409 02c0 9FED2D1A 		vldr.32	s2, .L114+140
- 1410 02c4 DFED2D0A 		vldr.32	s1, .L114+144
- 1411 02c8 39EE290A 		vadd.f32	s0, s18, s19
- 1412 02cc FFF7FEFF 		bl	pitch_clamp
- 1413              	.LVL103:
- 408:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
- 1414              		.loc 1 408 5 is_stmt 1 view .LVU420
- 408:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
- 1415              		.loc 1 408 18 is_stmt 0 view .LVU421
- 1416 02d0 1E4B     		ldr	r3, .L114+96
- 1417 02d2 C3ED008A 		vstr.32	s17, [r3]
- 409:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
- 1418              		.loc 1 409 5 is_stmt 1 view .LVU422
- 409:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
- 1419              		.loc 1 409 18 is_stmt 0 view .LVU423
- 1420 02d6 1E4B     		ldr	r3, .L114+100
- 1421 02d8 83ED008A 		vstr.32	s16, [r3]
- 410:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
- 1422              		.loc 1 410 5 is_stmt 1 view .LVU424
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 38
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1384              		.loc 1 410 42 view .LVU411
+ 1385 029c 67EE877A 		vmul.f32	s15, s15, s14
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1386              		.loc 1 410 17 view .LVU412
+ 1387 02a0 30EE270A 		vadd.f32	s0, s0, s15
+ 1388              	.LVL99:
+ 410:application/gimbal/gimbal.c ****         S_Yaw_I = pitch_clamp(S_Yaw_I, -GM_YAW_I_MAX, GM_YAW_I_MAX);
+ 1389              		.loc 1 410 17 view .LVU413
+ 1390 02a4 1C46     		mov	r4, r3
+ 1391 02a6 83ED000A 		vstr.32	s0, [r3]
+ 1392              	.LVL100:
+ 411:application/gimbal/gimbal.c ****     }
+ 1393              		.loc 1 411 9 is_stmt 1 view .LVU414
+ 411:application/gimbal/gimbal.c ****     }
+ 1394              		.loc 1 411 19 is_stmt 0 view .LVU415
+ 1395 02aa 9FED351A 		vldr.32	s2, .L114+148
+ 1396 02ae DFED350A 		vldr.32	s1, .L114+152
+ 1397 02b2 FFF7FEFF 		bl	pitch_clamp
+ 1398              	.LVL101:
+ 411:application/gimbal/gimbal.c ****     }
+ 1399              		.loc 1 411 17 discriminator 1 view .LVU416
+ 1400 02b6 84ED000A 		vstr.32	s0, [r4]
+ 1401              	.L99:
+ 413:application/gimbal/gimbal.c **** 
+ 1402              		.loc 1 413 5 is_stmt 1 view .LVU417
+ 413:application/gimbal/gimbal.c **** 
+ 1403              		.loc 1 413 12 is_stmt 0 view .LVU418
+ 1404 02ba 154B     		ldr	r3, .L114+36
+ 1405 02bc D3ED009A 		vldr.32	s19, [r3]
+ 1406 02c0 9FED2D1A 		vldr.32	s2, .L114+140
+ 1407 02c4 DFED2D0A 		vldr.32	s1, .L114+144
+ 1408 02c8 39EE290A 		vadd.f32	s0, s18, s19
+ 1409 02cc FFF7FEFF 		bl	pitch_clamp
+ 1410              	.LVL102:
+ 416:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
+ 1411              		.loc 1 416 5 is_stmt 1 view .LVU419
+ 416:application/gimbal/gimbal.c ****     RC_YawRpmDes = rpm_d;
+ 1412              		.loc 1 416 18 is_stmt 0 view .LVU420
+ 1413 02d0 1E4B     		ldr	r3, .L114+96
+ 1414 02d2 C3ED008A 		vstr.32	s17, [r3]
+ 417:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
+ 1415              		.loc 1 417 5 is_stmt 1 view .LVU421
+ 417:application/gimbal/gimbal.c ****     RC_YawVolt   = volt;
+ 1416              		.loc 1 417 18 is_stmt 0 view .LVU422
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 38
 
 
- 410:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
- 1423              		.loc 1 410 18 is_stmt 0 view .LVU425
- 1424 02dc 1D4B     		ldr	r3, .L114+104
- 1425 02de 83ED000A 		vstr.32	s0, [r3]
- 411:application/gimbal/gimbal.c **** 
- 1426              		.loc 1 411 5 is_stmt 1 view .LVU426
- 411:application/gimbal/gimbal.c **** 
- 1427              		.loc 1 411 18 is_stmt 0 view .LVU427
- 1428 02e2 1D4B     		ldr	r3, .L114+108
- 1429 02e4 C3ED009A 		vstr.32	s19, [r3]
- 413:application/gimbal/gimbal.c **** }
- 1430              		.loc 1 413 5 is_stmt 1 view .LVU428
- 413:application/gimbal/gimbal.c **** }
- 1431              		.loc 1 413 12 is_stmt 0 view .LVU429
- 1432 02e8 84E7     		b	.L80
- 1433              	.L115:
- 1434 02ea 00BF     		.align	2
- 1435              	.L114:
- 1436 02ec 00000000 		.word	gim6020
- 1437 02f0 00000000 		.word	S_Yaw_Ready
- 1438 02f4 00409CC5 		.word	-979615744
- 1439 02f8 6F12833A 		.word	981668463
- 1440 02fc 0000343D 		.word	1026818048
- 1441 0300 00000000 		.word	S_Psi_Ref
- 1442 0304 00A00C47 		.word	1192009728
- 1443 0308 00A08C47 		.word	1200398336
- 1444 030c 00A00CC7 		.word	-955473920
- 1445 0310 00000000 		.word	S_Yaw_I
- 1446 0314 00000000 		.word	INS_AhrsReady
- 1447 0318 00000000 		.word	INS_WorldYaw
- 1448 031c 00002A43 		.word	1126825984
- 1449 0320 00002AC3 		.word	-1020657664
- 1450 0324 610BB641 		.word	1102449505
- 1451 0328 00000000 		.word	INS_WorldYawRate
- 1452 032c 00000000 		.word	RC_YawRef
- 1453 0330 6666E6BE 		.word	-1092196762
- 1454 0334 0000C842 		.word	1120403456
- 1455 0338 0000C8C2 		.word	-1027080192
- 1456 033c 00000000 		.word	S_Yaw_Ref
- 1457 0340 00000000 		.word	0
- 1458 0344 00000000 		.word	S_Psi_Deg
- 1459 0348 00000000 		.word	S_Hold_I
- 1460 034c 00000000 		.word	RC_YawErr
- 1461 0350 00000000 		.word	RC_YawRpmDes
- 1462 0354 00000000 		.word	RC_YawVolt
- 1463 0358 00000000 		.word	RC_YawI
- 1464 035c 8FC2F53D 		.word	1039516303
- 1465 0360 00007A44 		.word	1148846080
- 1466 0364 AE870843 		.word	1124632494
- 1467 0368 ABAA2A3E 		.word	1042983595
- 1468 036c 00007A43 		.word	1132068864
- 1469 0370 00007AC3 		.word	-1015414784
- 1470 0374 00009643 		.word	1133903872
- 1471 0378 00A08C46 		.word	1183621120
- 1472 037c 00A08CC6 		.word	-963862528
- 1473 0380 0000FA45 		.word	1174011904
- 1474 0384 0000FAC5 		.word	-973471744
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 39
+ 1417 02d6 1E4B     		ldr	r3, .L114+100
+ 1418 02d8 83ED008A 		vstr.32	s16, [r3]
+ 418:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
+ 1419              		.loc 1 418 5 is_stmt 1 view .LVU423
+ 418:application/gimbal/gimbal.c ****     RC_YawI      = S_Yaw_I;
+ 1420              		.loc 1 418 18 is_stmt 0 view .LVU424
+ 1421 02dc 1D4B     		ldr	r3, .L114+104
+ 1422 02de 83ED000A 		vstr.32	s0, [r3]
+ 419:application/gimbal/gimbal.c **** 
+ 1423              		.loc 1 419 5 is_stmt 1 view .LVU425
+ 419:application/gimbal/gimbal.c **** 
+ 1424              		.loc 1 419 18 is_stmt 0 view .LVU426
+ 1425 02e2 1D4B     		ldr	r3, .L114+108
+ 1426 02e4 C3ED009A 		vstr.32	s19, [r3]
+ 421:application/gimbal/gimbal.c **** }
+ 1427              		.loc 1 421 5 is_stmt 1 view .LVU427
+ 421:application/gimbal/gimbal.c **** }
+ 1428              		.loc 1 421 12 is_stmt 0 view .LVU428
+ 1429 02e8 84E7     		b	.L80
+ 1430              	.L115:
+ 1431 02ea 00BF     		.align	2
+ 1432              	.L114:
+ 1433 02ec 00000000 		.word	gim6020
+ 1434 02f0 00000000 		.word	S_Yaw_Ready
+ 1435 02f4 00409CC5 		.word	-979615744
+ 1436 02f8 6F12833A 		.word	981668463
+ 1437 02fc 0000343D 		.word	1026818048
+ 1438 0300 00000000 		.word	S_Psi_Ref
+ 1439 0304 00A00C47 		.word	1192009728
+ 1440 0308 00A08C47 		.word	1200398336
+ 1441 030c 00A00CC7 		.word	-955473920
+ 1442 0310 00000000 		.word	S_Yaw_I
+ 1443 0314 00000000 		.word	INS_AhrsReady
+ 1444 0318 00000000 		.word	INS_WorldYaw
+ 1445 031c 00002A43 		.word	1126825984
+ 1446 0320 00002AC3 		.word	-1020657664
+ 1447 0324 610BB641 		.word	1102449505
+ 1448 0328 00000000 		.word	INS_WorldYawRate
+ 1449 032c 00000000 		.word	RC_YawRef
+ 1450 0330 6666E6BE 		.word	-1092196762
+ 1451 0334 0000C842 		.word	1120403456
+ 1452 0338 0000C8C2 		.word	-1027080192
+ 1453 033c 00000000 		.word	S_Yaw_Ref
+ 1454 0340 00000000 		.word	0
+ 1455 0344 00000000 		.word	S_Psi_Deg
+ 1456 0348 00000000 		.word	S_Hold_I
+ 1457 034c 00000000 		.word	RC_YawErr
+ 1458 0350 00000000 		.word	RC_YawRpmDes
+ 1459 0354 00000000 		.word	RC_YawVolt
+ 1460 0358 00000000 		.word	RC_YawI
+ 1461 035c 8FC2F53D 		.word	1039516303
+ 1462 0360 00007A44 		.word	1148846080
+ 1463 0364 AE870843 		.word	1124632494
+ 1464 0368 ABAA2A3E 		.word	1042983595
+ 1465 036c 00007A43 		.word	1132068864
+ 1466 0370 00007AC3 		.word	-1015414784
+ 1467 0374 00009643 		.word	1133903872
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 39
 
 
- 1475              		.cfi_endproc
- 1476              	.LFE153:
- 1478              		.section	.bss.S_Homed.0,"aw",%nobits
- 1481              	S_Homed.0:
- 1482 0000 00       		.space	1
- 1483              		.section	.bss.S_Home_Since.1,"aw",%nobits
- 1484              		.align	2
- 1487              	S_Home_Since.1:
- 1488 0000 00000000 		.space	4
- 1489              		.section	.bss.S_V.2,"aw",%nobits
- 1490              		.align	2
- 1493              	S_V.2:
- 1494 0000 00000000 		.space	4
- 1495              		.section	.bss.S_Ref.3,"aw",%nobits
- 1496              		.align	2
- 1499              	S_Ref.3:
- 1500 0000 00000000 		.space	4
- 1501              		.section	.bss.S_Stick_F.4,"aw",%nobits
- 1502              		.align	2
- 1505              	S_Stick_F.4:
- 1506 0000 00000000 		.space	4
- 1507              		.section	.bss.S_I.5,"aw",%nobits
- 1508              		.align	2
- 1511              	S_I.5:
- 1512 0000 00000000 		.space	4
- 1513              		.section	.bss.S_Stage.6,"aw",%nobits
- 1516              	S_Stage.6:
- 1517 0000 00       		.space	1
- 1518              		.global	RC_GunAngle
- 1519              		.section	.bss.RC_GunAngle,"aw",%nobits
- 1520              		.align	2
- 1523              	RC_GunAngle:
- 1524 0000 00000000 		.space	4
- 1525              		.section	.bss.S_Hold_I,"aw",%nobits
- 1526              		.align	2
- 1529              	S_Hold_I:
- 1530 0000 00000000 		.space	4
- 1531              		.section	.bss.S_Psi_Ref,"aw",%nobits
- 1532              		.align	2
- 1535              	S_Psi_Ref:
- 1536 0000 00000000 		.space	4
- 1537              		.section	.bss.S_Psi_Deg,"aw",%nobits
- 1538              		.align	2
- 1541              	S_Psi_Deg:
- 1542 0000 00000000 		.space	4
- 1543              		.global	S_Yaw_Ready
- 1544              		.section	.bss.S_Yaw_Ready,"aw",%nobits
- 1547              	S_Yaw_Ready:
- 1548 0000 00       		.space	1
- 1549              		.global	S_Yaw_I
- 1550              		.section	.bss.S_Yaw_I,"aw",%nobits
- 1551              		.align	2
- 1554              	S_Yaw_I:
- 1555 0000 00000000 		.space	4
- 1556              		.global	S_Yaw_Ref
- 1557              		.section	.bss.S_Yaw_Ref,"aw",%nobits
- 1558              		.align	2
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 40
+ 1468 0378 00A08C46 		.word	1183621120
+ 1469 037c 00A08CC6 		.word	-963862528
+ 1470 0380 0000FA45 		.word	1174011904
+ 1471 0384 0000FAC5 		.word	-973471744
+ 1472              		.cfi_endproc
+ 1473              	.LFE153:
+ 1475              		.section	.bss.S_Homed.0,"aw",%nobits
+ 1478              	S_Homed.0:
+ 1479 0000 00       		.space	1
+ 1480              		.section	.bss.S_Home_Since.1,"aw",%nobits
+ 1481              		.align	2
+ 1484              	S_Home_Since.1:
+ 1485 0000 00000000 		.space	4
+ 1486              		.section	.bss.S_V.2,"aw",%nobits
+ 1487              		.align	2
+ 1490              	S_V.2:
+ 1491 0000 00000000 		.space	4
+ 1492              		.section	.bss.S_Ref.3,"aw",%nobits
+ 1493              		.align	2
+ 1496              	S_Ref.3:
+ 1497 0000 00000000 		.space	4
+ 1498              		.section	.bss.S_Stick_F.4,"aw",%nobits
+ 1499              		.align	2
+ 1502              	S_Stick_F.4:
+ 1503 0000 00000000 		.space	4
+ 1504              		.section	.bss.S_I.5,"aw",%nobits
+ 1505              		.align	2
+ 1508              	S_I.5:
+ 1509 0000 00000000 		.space	4
+ 1510              		.section	.bss.S_Stage.6,"aw",%nobits
+ 1513              	S_Stage.6:
+ 1514 0000 00       		.space	1
+ 1515              		.global	RC_GunAngle
+ 1516              		.section	.bss.RC_GunAngle,"aw",%nobits
+ 1517              		.align	2
+ 1520              	RC_GunAngle:
+ 1521 0000 00000000 		.space	4
+ 1522              		.section	.bss.S_Hold_I,"aw",%nobits
+ 1523              		.align	2
+ 1526              	S_Hold_I:
+ 1527 0000 00000000 		.space	4
+ 1528              		.section	.bss.S_Psi_Ref,"aw",%nobits
+ 1529              		.align	2
+ 1532              	S_Psi_Ref:
+ 1533 0000 00000000 		.space	4
+ 1534              		.section	.bss.S_Psi_Deg,"aw",%nobits
+ 1535              		.align	2
+ 1538              	S_Psi_Deg:
+ 1539 0000 00000000 		.space	4
+ 1540              		.global	S_Yaw_Ready
+ 1541              		.section	.bss.S_Yaw_Ready,"aw",%nobits
+ 1544              	S_Yaw_Ready:
+ 1545 0000 00       		.space	1
+ 1546              		.global	S_Yaw_I
+ 1547              		.section	.bss.S_Yaw_I,"aw",%nobits
+ 1548              		.align	2
+ 1551              	S_Yaw_I:
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 40
 
 
- 1561              	S_Yaw_Ref:
- 1562 0000 00000000 		.space	4
- 1563              		.text
- 1564              	.Letext0:
- 1565              		.file 2 "D:\\STM32CUBE\\STM32CubeCLT_1.22.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/14.
- 1566              		.file 3 "D:\\STM32CUBE\\STM32CubeCLT_1.22.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/14.
- 1567              		.file 4 "application/rc_dbus.h"
- 1568              		.file 5 "application/rc_state.h"
- 1569              		.file 6 "modules/motor/DJ_Motor.h"
- 1570              		.file 7 "modules/imu/ins.h"
- 1571              		.file 8 "bsp/bsp_time.h"
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 41
+ 1552 0000 00000000 		.space	4
+ 1553              		.global	S_Yaw_Ref
+ 1554              		.section	.bss.S_Yaw_Ref,"aw",%nobits
+ 1555              		.align	2
+ 1558              	S_Yaw_Ref:
+ 1559 0000 00000000 		.space	4
+ 1560              		.text
+ 1561              	.Letext0:
+ 1562              		.file 2 "D:\\STM32CUBE\\STM32CubeCLT_1.22.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/14.
+ 1563              		.file 3 "D:\\STM32CUBE\\STM32CubeCLT_1.22.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/14.
+ 1564              		.file 4 "application/rc_dbus.h"
+ 1565              		.file 5 "application/rc_state.h"
+ 1566              		.file 6 "modules/motor/DJ_Motor.h"
+ 1567              		.file 7 "modules/imu/ins.h"
+ 1568              		.file 8 "bsp/bsp_time.h"
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 41
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 gimbal.c
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:20     .text.pitch_abs:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:25     .text.pitch_abs:00000000 pitch_abs
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:53     .text.pitch_step:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:58     .text.pitch_step:00000000 pitch_step
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:100    .text.yaw_wrap:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:105    .text.yaw_wrap:00000000 yaw_wrap
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:147    .text.yaw_wrap:00000034 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:154    .text.yaw_wrap180:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:159    .text.yaw_wrap180:00000000 yaw_wrap180
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:201    .text.yaw_wrap180:00000034 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:208    .text.pitch_clamp:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:214    .text.pitch_clamp:00000000 pitch_clamp
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:249    .text.RC_Pitch_Control:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:255    .text.RC_Pitch_Control:00000000 RC_Pitch_Control
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:792    .text.RC_Pitch_Control:00000340 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1516   .bss.S_Stage.6:00000000 S_Stage.6
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1511   .bss.S_I.5:00000000 S_I.5
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1505   .bss.S_Stick_F.4:00000000 S_Stick_F.4
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1499   .bss.S_Ref.3:00000000 S_Ref.3
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1493   .bss.S_V.2:00000000 S_V.2
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1487   .bss.S_Home_Since.1:00000000 S_Home_Since.1
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1481   .bss.S_Homed.0:00000000 S_Homed.0
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:830    .text.RC_Pitch_Control:000003c8 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:881    .text.RC_GetOffsetAngle:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:887    .text.RC_GetOffsetAngle:00000000 RC_GetOffsetAngle
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:930    .text.RC_GetOffsetAngle:00000034 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1523   .bss.RC_GunAngle:00000000 RC_GunAngle
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:939    .text.RC_Yaw_Control:00000000 $t
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:945    .text.RC_Yaw_Control:00000000 RC_Yaw_Control
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1436   .text.RC_Yaw_Control:000002ec $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1547   .bss.S_Yaw_Ready:00000000 S_Yaw_Ready
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1535   .bss.S_Psi_Ref:00000000 S_Psi_Ref
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1554   .bss.S_Yaw_I:00000000 S_Yaw_I
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1561   .bss.S_Yaw_Ref:00000000 S_Yaw_Ref
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1541   .bss.S_Psi_Deg:00000000 S_Psi_Deg
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1529   .bss.S_Hold_I:00000000 S_Hold_I
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1482   .bss.S_Homed.0:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1484   .bss.S_Home_Since.1:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1490   .bss.S_V.2:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1496   .bss.S_Ref.3:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1502   .bss.S_Stick_F.4:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1508   .bss.S_I.5:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1517   .bss.S_Stage.6:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1520   .bss.RC_GunAngle:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1526   .bss.S_Hold_I:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1532   .bss.S_Psi_Ref:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1538   .bss.S_Psi_Deg:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1548   .bss.S_Yaw_Ready:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1551   .bss.S_Yaw_I:00000000 $d
-C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s:1558   .bss.S_Yaw_Ref:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:20     .text.pitch_abs:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:25     .text.pitch_abs:00000000 pitch_abs
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:53     .text.pitch_step:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:58     .text.pitch_step:00000000 pitch_step
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:100    .text.yaw_wrap:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:105    .text.yaw_wrap:00000000 yaw_wrap
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:147    .text.yaw_wrap:00000034 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:154    .text.yaw_wrap180:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:159    .text.yaw_wrap180:00000000 yaw_wrap180
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:201    .text.yaw_wrap180:00000034 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:208    .text.pitch_clamp:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:214    .text.pitch_clamp:00000000 pitch_clamp
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:249    .text.RC_Pitch_Control:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:255    .text.RC_Pitch_Control:00000000 RC_Pitch_Control
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:792    .text.RC_Pitch_Control:00000340 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1513   .bss.S_Stage.6:00000000 S_Stage.6
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1508   .bss.S_I.5:00000000 S_I.5
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1502   .bss.S_Stick_F.4:00000000 S_Stick_F.4
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1496   .bss.S_Ref.3:00000000 S_Ref.3
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1490   .bss.S_V.2:00000000 S_V.2
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1484   .bss.S_Home_Since.1:00000000 S_Home_Since.1
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1478   .bss.S_Homed.0:00000000 S_Homed.0
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:830    .text.RC_Pitch_Control:000003c8 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:881    .text.RC_GetOffsetAngle:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:887    .text.RC_GetOffsetAngle:00000000 RC_GetOffsetAngle
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:930    .text.RC_GetOffsetAngle:00000034 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1520   .bss.RC_GunAngle:00000000 RC_GunAngle
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:939    .text.RC_Yaw_Control:00000000 $t
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:945    .text.RC_Yaw_Control:00000000 RC_Yaw_Control
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1433   .text.RC_Yaw_Control:000002ec $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1544   .bss.S_Yaw_Ready:00000000 S_Yaw_Ready
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1532   .bss.S_Psi_Ref:00000000 S_Psi_Ref
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1551   .bss.S_Yaw_I:00000000 S_Yaw_I
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1558   .bss.S_Yaw_Ref:00000000 S_Yaw_Ref
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1538   .bss.S_Psi_Deg:00000000 S_Psi_Deg
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1526   .bss.S_Hold_I:00000000 S_Hold_I
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1479   .bss.S_Homed.0:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1481   .bss.S_Home_Since.1:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1487   .bss.S_V.2:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1493   .bss.S_Ref.3:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1499   .bss.S_Stick_F.4:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1505   .bss.S_I.5:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1514   .bss.S_Stage.6:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1517   .bss.RC_GunAngle:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1523   .bss.S_Hold_I:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1529   .bss.S_Psi_Ref:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1535   .bss.S_Psi_Deg:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1545   .bss.S_Yaw_Ready:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1548   .bss.S_Yaw_I:00000000 $d
+C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s:1555   .bss.S_Yaw_Ref:00000000 $d
 
 UNDEFINED SYMBOLS
 BSP_Now
 gim_pitch
 gim6020
-ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccGhqpNH.s 			page 42
+ARM GAS  C:\Users\elaina\Desktop\STM32.HAL.exercise\Remote_Control\.tmpbuild\ccgeFB5v.s 			page 42
 
 
 INS_AhrsReady

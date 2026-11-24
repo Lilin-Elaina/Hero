@@ -3288,7 +3288,7 @@ LOAD D:/STM32CUBE/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-non
  .debug_abbrev  0x000045ed      0x312 build/stm32h7xx_hal_spi.o
  .debug_abbrev  0x000048ff       0x1d build/startup_stm32h723xx.o
 
-.debug_loc      0x00000000    0x177aa
+.debug_loc      0x00000000    0x177db
  .debug_loc     0x00000000      0x10b build/main.o
  .debug_loc     0x0000010b       0xa0 build/stm32h7xx_it.o
  .debug_loc     0x000001ab       0x2c build/stm32h7xx_hal_msp.o
@@ -3317,10 +3317,10 @@ LOAD D:/STM32CUBE/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-non
  .debug_loc     0x00013681      0x1bd build/dbus.o
  .debug_loc     0x0001383e     0x11a4 build/robot.o
  .debug_loc     0x000149e2      0x27f build/chassis.o
- .debug_loc     0x00014c61      0x823 build/gimbal.o
- .debug_loc     0x00015484      0x34f build/gimbal_spin.o
- .debug_loc     0x000157d3      0x120 build/spi.o
- .debug_loc     0x000158f3     0x1eb7 build/stm32h7xx_hal_spi.o
+ .debug_loc     0x00014c61      0x854 build/gimbal.o
+ .debug_loc     0x000154b5      0x34f build/gimbal_spin.o
+ .debug_loc     0x00015804      0x120 build/spi.o
+ .debug_loc     0x00015924     0x1eb7 build/stm32h7xx_hal_spi.o
 
 .debug_aranges  0x00000000     0x1380
  .debug_aranges
@@ -3425,7 +3425,7 @@ LOAD D:/STM32CUBE/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-non
  .debug_ranges  0x00001350      0x198 build/stm32h7xx_hal_spi.o
  .debug_ranges  0x000014e8       0x20 build/startup_stm32h723xx.o
 
-.debug_line     0x00000000    0x19eaf
+.debug_line     0x00000000    0x19eb0
  .debug_line    0x00000000      0x505 build/main.o
  .debug_line    0x00000505      0x38c build/stm32h7xx_it.o
  .debug_line    0x00000891      0x1b8 build/stm32h7xx_hal_msp.o
@@ -3454,11 +3454,11 @@ LOAD D:/STM32CUBE/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-non
  .debug_line    0x00014ba1      0x4a6 build/dbus.o
  .debug_line    0x00015047     0x1183 build/robot.o
  .debug_line    0x000161ca      0x2af build/chassis.o
- .debug_line    0x00016479      0x924 build/gimbal.o
- .debug_line    0x00016d9d      0x525 build/gimbal_spin.o
- .debug_line    0x000172c2      0x3c6 build/spi.o
- .debug_line    0x00017688     0x27b3 build/stm32h7xx_hal_spi.o
- .debug_line    0x00019e3b       0x74 build/startup_stm32h723xx.o
+ .debug_line    0x00016479      0x925 build/gimbal.o
+ .debug_line    0x00016d9e      0x525 build/gimbal_spin.o
+ .debug_line    0x000172c3      0x3c6 build/spi.o
+ .debug_line    0x00017689     0x27b3 build/stm32h7xx_hal_spi.o
+ .debug_line    0x00019e3c       0x74 build/startup_stm32h723xx.o
 
 .debug_str      0x00000000     0x7525
  .debug_str     0x00000000     0x7525 build/main.o
