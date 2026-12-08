@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "FreeRTOS.h"
+#include "cmsis_os2.h"
 #include "dma.h"
 #include "fdcan.h"
 #include "spi.h"
@@ -57,6 +59,7 @@
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 void PeriphCommonClock_Config(void);
+void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -104,33 +107,22 @@ int main(void)
   MX_SPI2_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  /* H7 的 PC2_C 焊盘与 PC2 之间串了一个模拟开关，SPI2_MISO 走的是 PC2_C；
-   * 不闭合则 MISO 与 BMI088 断开 → 读回全 0xFF。CubeMX 只生成了 PC3
-   * （陀螺片选）那一条，PC2 只能在这里补，且必须在 INS_Init() 之前。 */
+  //关闭模拟开关
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PC2, SYSCFG_SWITCH_PC2_CLOSE);
-  DJ_Motor_Init();       /* 先注册 CAN 接收解析，再开总线（bsp 只负责收帧） */
-  FDCAN2_Start();        /* CAN2：底盘左/右 + 云台 yaw */
-  FDCAN1_Start();        /* CAN1：摩擦轮 + 云台 pitch */
-  RC_Init();             /* 启动 DBUS(UART5) 接收 */
-  INS_Init();            /* BMI088：验证 SPI2 通路 */
   /* USER CODE END 2 */
+
+  /* Init scheduler */
+  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  MX_FREERTOS_Init();
+
+  /* Start scheduler */
+  osKernelStart();
+
+  /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-uint32_t rc_last_tick = 0;
-while (1) {
-  /*约1ms调用一次*/
-    uint32_t now = HAL_GetTick();
-    if ((int32_t)(now - rc_last_tick) >= 1) {   /* ~1ms, 匹配 mecanum 1kHz 斜坡 */
-        rc_last_tick = now;
-        INS_Task();            /* BMI088 采样，1 kHz */
-        RC_Control_Task();
-    }
-   //DJ3508_Send_I_Can2(1000,1000,1000,1000);
-    /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
-}
   /* USER CODE END 3 */
 }
 
@@ -222,6 +214,28 @@ void PeriphCommonClock_Config(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM6 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM6)
+  {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.
