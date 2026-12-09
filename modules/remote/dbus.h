@@ -64,8 +64,13 @@ extern RC_TypeDef RC_Data;
 extern volatile uint32_t RC_FrameCnt;     /* DBUS 解析出的帧数（正常约 71 帧/s） */
 extern volatile uint32_t RC_GapMaxMs;     /* DBUS 相邻两帧最大间隔 ms（正常 14~15） */
 extern volatile uint32_t RC_ErrCnt;       /* UART5 错误回调次数（ORE/FE/NE/PE 每条 +1） */
+extern volatile uint32_t RC_RXDropCnt;    /* 队列满导致丢弃的帧数 */
+extern volatile uint32_t RC_IsrCnt;       /* UART 收帧回调次数 */
+extern volatile uint32_t RC_QSendCnt;     /* 成功入队的帧数 */
 
 void  RC_Init(void);                 /* 启动 DBUS 接收（UART5 + DMA + IDLE） */
+void  RC_QueueInit(void);            /* 内核初始化后创建静态收帧队列 */
+void  RC_PollRx(void);               /* 任务上下文：取出队列帧并解析 */
 void  RC_StartReceive(void);         /* 重启一次 DMA 接收 */
 void  RC_Decode(const uint8_t *buf);       /* 18 字节帧解析（只读，不修改缓冲） */
 uint8_t RC_IsOnline(uint32_t now_ms);/* 失联检测 */

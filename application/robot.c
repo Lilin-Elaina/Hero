@@ -86,6 +86,7 @@ volatile uint32_t RC_BuildTag = 0x11172362u;   /* 0x…62 = 2026-11-24 yaw D 项
 /* ------------------------------------------------------------------ */
 void RC_Control_Task(void)
 {     /*通信在线判断*/
+    RC_PollRx();  /* 先取走 UART 队列里的帧，再判在线 */
     uint32_t now = BSP_Now();
 
     uint8_t online = RC_IsOnline(now);

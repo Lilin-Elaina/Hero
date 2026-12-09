@@ -119,6 +119,7 @@ int main(void)
 
   /* Init scheduler */
   osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  RC_QueueInit();        /* 内核初始化后再建 DBUS 静态队列 */
   MX_FREERTOS_Init();
 
   /* Start scheduler */
