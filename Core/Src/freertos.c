@@ -26,7 +26,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "ins.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -53,6 +53,11 @@ volatile uint32_t g_control_tick;
 volatile uint32_t g_stack_hwm;
 volatile uint32_t g_heap_free;
 volatile uint32_t g_heap_min;
+volatile uint32_t g_period_max;
+volatile uint32_t g_cycle_max;
+volatile uint32_t g_late_max;
+volatile uint32_t g_deadline_max;
+volatile uint32_t g_resync;
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -172,7 +177,7 @@ void StartDefaultTask(void *argument)
     g_heartbeat++;
     g_hal_tick  = HAL_GetTick();
     g_rtos_tick = osKernelGetTickCount();
-    g_stack_hwm = uxTaskGetStackHighWaterMark(NULL);
+    g_stack_hwm = uxTaskGetStackHighWaterMark(controlTaskHandle);
     g_heap_free = xPortGetFreeHeapSize();
     g_heap_min  = xPortGetMinimumEverFreeHeapSize();
     osDelay(500U);
@@ -186,11 +191,60 @@ void StartDefaultTask(void *argument)
 void StartControlTask(void *argument)
 {
   (void)argument;
-  for(;;)
-  {
+  
+   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+   DWT->CYCCNT = 0;
+   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+
+   uint32_t last_wake = osKernelGetTickCount();
+   uint32_t prev_wake_cyc = DWT->CYCCNT;  
+
+   for(;;)
+   {
+     osStatus_t st = osDelayUntil(last_wake + 1u);
+     uint32_t now_tick = osKernelGetTickCount();
+     uint32_t wake_cyc  = DWT->CYCCNT;
+
+     if(st != osOK)
+     {
+       g_resync++;
+       last_wake = now_tick;
+       prev_wake_cyc = wake_cyc;
+       continue;
+     }
+
+     uint32_t period = wake_cyc - prev_wake_cyc;
+     if(period > g_period_max)
+     {
+       g_period_max = period;
+     }
+
+    uint32_t late = (now_tick > (last_wake + 1u))
+                  ? (now_tick - (last_wake + 1u)) : 0u;
+    if(late > g_late_max)
+    {
+      g_late_max = late;
+    }
+
+    uint32_t t0 = DWT->CYCCNT;
+    INS_Task();
+    uint32_t dt = DWT->CYCCNT - t0;  
+    if(dt > g_cycle_max)
+    {
+      g_cycle_max = dt;
+    }
+    
+    uint32_t deadline = late * (SystemCoreClock / 1000u) + dt;
+    if(deadline > g_deadline_max)
+    {
+      g_deadline_max = deadline;
+    }
+   
     g_control_tick++;
-    osDelay(1000U);
-  }
+    last_wake ++;
+    prev_wake_cyc = wake_cyc;
+
+   }
 }
 /* USER CODE END Application */
 
