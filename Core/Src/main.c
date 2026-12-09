@@ -109,6 +109,11 @@ int main(void)
   /* USER CODE BEGIN 2 */
   //关闭模拟开关
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PC2, SYSCFG_SWITCH_PC2_CLOSE);
+ DJ_Motor_Init();
+ FDCAN2_Start();
+ FDCAN1_Start();
+ RC_Init(); 
+ 
   INS_Init();
   /* USER CODE END 2 */
 

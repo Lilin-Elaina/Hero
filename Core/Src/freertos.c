@@ -27,6 +27,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ins.h"
+#include "rc_dbus.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -228,6 +229,7 @@ void StartControlTask(void *argument)
 
     uint32_t t0 = DWT->CYCCNT;
     INS_Task();
+    RC_Control_Task();
     uint32_t dt = DWT->CYCCNT - t0;  
     if(dt > g_cycle_max)
     {
