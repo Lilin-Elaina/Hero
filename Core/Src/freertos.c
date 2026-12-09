@@ -59,6 +59,18 @@ volatile uint32_t g_cycle_max;
 volatile uint32_t g_late_max;
 volatile uint32_t g_deadline_max;
 volatile uint32_t g_resync;
+
+/* P4 健康监测：monitorTask 每 10 ms 更新一次 */
+volatile uint32_t g_monitor_tick;     /* 监测任务心跳，100 Hz */
+volatile uint32_t g_health_faults;    /* 当前故障位图 */
+volatile uint32_t g_fault_history;    /* 上电以来出现过的故障位 */
+volatile uint32_t g_health_fault_cnt; /* 出现过故障的监测拍数 */
+volatile uint8_t  g_health_level;     /* 0=正常 2=有故障 */
+volatile uint32_t g_ctrl_age_ms;      /* 控制任务多少 ms 没推进 */
+volatile uint32_t g_ins_age_ms;       /* INS_Sample 多少 ms 没推进 */
+volatile uint32_t g_rc_age_ms;        /* DBUS 帧多少 ms 没推进 */
+volatile uint32_t g_can2_tec_max;     /* CAN2 TEC 历史最大值 */
+volatile uint32_t g_can2_rec_max;     /* CAN2 REC 历史最大值 */
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -79,6 +91,15 @@ const osThreadAttr_t controlTask_attributes = {
   .name = "controlTask",
   .stack_size = 1024 * 4,
   .priority = (osPriority_t) osPriorityAboveNormal,
+};
+
+void StartMonitorTask(void *argument);
+
+osThreadId_t monitorTaskHandle;
+const osThreadAttr_t monitorTask_attributes = {
+  .name = "monitorTask",
+  .stack_size = 512 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
 };
 /* USER CODE END FunctionPrototypes */
 
@@ -154,6 +175,7 @@ void MX_FREERTOS_Init(void) {
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   controlTaskHandle = osThreadNew(StartControlTask, NULL, &controlTask_attributes);
+  monitorTaskHandle = osThreadNew(StartMonitorTask, NULL, &monitorTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -247,6 +269,87 @@ void StartControlTask(void *argument)
     prev_wake_cyc = wake_cyc;
 
    }
+}
+
+void StartMonitorTask(void *argument)
+{
+  (void)argument;
+
+  uint32_t now = osKernelGetTickCount();
+  uint32_t last_ctrl = g_control_tick;
+  uint32_t last_ins  = INS_Sample;
+  uint32_t last_rc   = RC_FrameCnt;
+  uint32_t ctrl_change = now;
+  uint32_t ins_change  = now;
+  uint32_t rc_change   = now;
+  uint32_t last_drop    = RC_RXDropCnt;
+  uint32_t last_resync  = g_resync;
+  uint32_t last_restart = RC_Can2RestartCnt;
+
+  for (;;)
+  {
+    uint32_t faults = 0u;
+    now = osKernelGetTickCount();
+
+    if (g_control_tick != last_ctrl)
+    {
+      last_ctrl = g_control_tick;
+      ctrl_change = now;
+    }
+    if (INS_Sample != last_ins)
+    {
+      last_ins = INS_Sample;
+      ins_change = now;
+    }
+    if (RC_FrameCnt != last_rc)
+    {
+      last_rc = RC_FrameCnt;
+      rc_change = now;
+    }
+
+    g_ctrl_age_ms = now - ctrl_change;
+    g_ins_age_ms  = now - ins_change;
+    g_rc_age_ms   = now - rc_change;
+
+    if (g_ctrl_age_ms > 50u)  faults |= (1u << 0);  /* 控制任务停 */
+    if (g_ins_age_ms > 50u)   faults |= (1u << 1);  /* INS 停 */
+    if ((RC_EnableState == 2u) && (g_rc_age_ms > 500u))
+    {
+      faults |= (1u << 2);                           /* 使能后丢遥控 */
+    }
+    if ((RC_RXDropCnt != last_drop) || (g_resync != last_resync))
+    {
+      faults |= (1u << 3);                           /* DBUS 队列丢帧/控制重同步 */
+    }
+    if ((RC_Can2TEC >= 128u) || (RC_Can2REC >= 128u) ||
+        ((RC_Can2CCCR & 1u) != 0u) ||
+        (RC_Can2RestartCnt != last_restart))
+    {
+      faults |= (1u << 4);                           /* CAN2 错误/重启 */
+    }
+
+    if (RC_Can2TEC > g_can2_tec_max) g_can2_tec_max = RC_Can2TEC;
+    if (RC_Can2REC > g_can2_rec_max) g_can2_rec_max = RC_Can2REC;
+
+    g_health_faults = faults;
+    if (faults != 0u)
+    {
+      g_fault_history |= faults;
+      g_health_fault_cnt++;
+      g_health_level = 2u;
+    }
+    else
+    {
+      g_health_level = 0u;
+    }
+
+    last_drop    = RC_RXDropCnt;
+    last_resync  = g_resync;
+    last_restart = RC_Can2RestartCnt;
+
+    g_monitor_tick++;
+    osDelay(10u);
+  }
 }
 /* USER CODE END Application */
 
