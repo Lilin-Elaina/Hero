@@ -285,6 +285,7 @@ void StartMonitorTask(void *argument)
   uint32_t last_drop    = RC_RXDropCnt;
   uint32_t last_resync  = g_resync;
   uint32_t last_restart = RC_Can2RestartCnt;
+  static uint8_t s_rc_ever_enabled = 0u;
 
   for (;;)
   {
@@ -313,9 +314,13 @@ void StartMonitorTask(void *argument)
 
     if (g_ctrl_age_ms > 50u)  faults |= (1u << 0);  /* 控制任务停 */
     if (g_ins_age_ms > 50u)   faults |= (1u << 1);  /* INS 停 */
-    if ((RC_EnableState == 2u) && (g_rc_age_ms > 500u))
+    if (RC_EnableState == 2u)
     {
-      faults |= (1u << 2);                           /* 使能后丢遥控 */
+      s_rc_ever_enabled = 1u;
+    }
+    if ((s_rc_ever_enabled != 0u) && (g_rc_age_ms > 500u))
+    {
+      faults |= (1u << 2);                           /* 使能过之后丢遥控 */
     }
     if ((RC_RXDropCnt != last_drop) || (g_resync != last_resync))
     {
