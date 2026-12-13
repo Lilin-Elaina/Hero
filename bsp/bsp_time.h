@@ -1,6 +1,6 @@
 #ifndef __BSP_TIME_H
 #define __BSP_TIME_H
-
+//仅做再次封装
 #include "main.h"
 
 /* 时间基准（毫秒）。

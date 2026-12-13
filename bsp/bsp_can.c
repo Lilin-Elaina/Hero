@@ -20,7 +20,7 @@ void FDCAN2_Start(void)
     .RxBufferIndex = 0, // 接收缓冲区编号
     };
 
-    HAL_FDCAN_ConfigFilter(&hfdcan2, &sFilterConfig);//配置启动
+    HAL_FDCAN_ConfigFilter(&hfdcan2, &sFilterConfig);//配置过滤器启动
     HAL_FDCAN_Start(&hfdcan2);
     HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_BUS_OFF, 0);
     HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);

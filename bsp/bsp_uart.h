@@ -15,7 +15,7 @@ typedef void (*BSP_UART_RxHandler)(const uint8_t *data, uint16_t len);
 void BSP_UART_DBusRegisterRx(BSP_UART_RxHandler handler);
 
 /* 注册错误钩子（模块层用它给 RC_ErrCnt 计数，bsp 不碰上层变量） */
-void BSP_UART_DBusRegisterError(void (*cb)(void));
+void BSP_UART_DBusRegisterError(void (*callback)(void));
 
 /* 启动/重启一次 UART5(IDLE)+DMA 接收；错误回调内部会自动重启 */
 void BSP_UART_DBusStart(void);

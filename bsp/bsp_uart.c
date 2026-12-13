@@ -16,7 +16,7 @@
  *   本工程 .data/.bss 都在 DTCMRAM，所以这里显式指定 .dma_buffer 段，
  *   该段在 STM32H723xG_flash.ld 里被链接到 RAM_D1(0x24000000)。
  *   32 字节对齐是为了将来若打开 D-Cache 仍能安全做 cache 维护。 */
-#if defined(__GNUC__)
+#if defined(__GNUC__)//如果是gcc编译，特殊指定段名为.dma_buffer，32字节对齐
 static uint8_t dbus_buf[BSP_UART_DBUS_FRAME_LEN * 2]
     __attribute__((section(".dma_buffer"), aligned(32)));
 #else
@@ -32,9 +32,9 @@ void BSP_UART_DBusRegisterRx(BSP_UART_RxHandler handler)
 }
 //callback
 /*该函数形参为指向无参无返回值的函数的指针*/
-void BSP_UART_DBusRegisterError(void (*cb)(void))
+void BSP_UART_DBusRegisterError(void (*callback)(void))
 {
-    S_Dbus_Err = cb;
+    S_Dbus_Err = callback;
 }
 
 void BSP_UART_DBusStart(void)

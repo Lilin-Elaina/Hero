@@ -1,2 +1,18 @@
 .tmpbuild/
 .commitmsg*.tmp
+
+# Build outputs
+build/
+build-*/
+*.o
+*.d
+*.lst
+*.elf
+*.hex
+*.bin
+*.map
+
+# CubeMX generated metadata and backup directories
+.mxproject
+Core/Inc/Backup/
+Core/Src/Backup/
