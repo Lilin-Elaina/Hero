@@ -2,10 +2,7 @@
   ******************************************************************************
   * @file    ins.c
   * @brief   BMI088 驱动（SPI2 + 双片选），只做「读角速度」这一件事  板载IMU默认是I2C模式，靠CS上升沿切到SPI
-  *
-  *  片上资源：
-  *    SPI2  : PB13=SCK  PC2_C=MISO  PC1=MOSI   （CPOL=High, CPHA=2Edge, 4.125MHz）
-  *    CS    : PC0 = 加速度计,  PC3 = 陀螺      （低有效）
+  * @note    pcb已经把spi2的片选线接到加速度计与陀螺仪的片选引脚上
   ******************************************************************************
   */
 /*本文件通过写定spi与imu的通信函数实现对imu的模式切换与读写寄存器
@@ -18,15 +15,13 @@
 #include <string.h>
 #include <math.h>
 
-/* ======================= 引脚 =======================
- * 片选/模拟开关等片上细节已下沉到 bsp/bsp_spi.c（2026-11-19 P2d），
- * 这里只保留"用哪个器件"的语义。 */
+/* ======================= 引脚 =======================*/
 
 /* Dev_Id: 0 = 加速度计, 1 = 陀螺 */
 #define DEV_ACC   0u
 #define DEV_GYRO  1u
 
-/* ======================= 寄存器 ======================= */
+/* ======================= 寄存器 地址======================= */
 /* 加速度计 */
 #define ACC_CHIP_ID     0x00u
 #define ACC_DATA        0x12u
@@ -48,11 +43,11 @@
 #define GYRO_CHIP_ID_VAL  0x0Fu
 #define BMI_SOFTRESET_VAL 0xB6u
 
-/* ======================= 量程 ======================= */
+/* ======================= 量程 每刻度对应的值 既最小分度值  ======================= */
 /* 加速度 ±6g */
-#define INS_ACC_LSB     (6.0f * 9.80665f / 32768.0f)
-/* 陀螺 ±2000 dps */
-#define INS_GYRO_LSB    (2000.0f * 0.0174532925f / 32768.0f)
+#define INS_ACC_LSB (6.0f * 9.80665f / 32768.0f)
+/* 陀螺 ±2000 dps */   // dps  度每秒
+#define INS_GYRO_LSB    (2000.0f * 0.0174532925f/*将度转换为弧度*/ / 32768.0f)
 
 /* 零偏标定拍数（1 kHz 下 2 s） */
 #define INS_CAL_SAMPLES   2000u
@@ -62,32 +57,33 @@
 #define INS_GYRO_LPF      0.3333f
 
 /* ======================= 全局变量 ======================= */
-volatile uint8_t  INS_AccId;
-volatile uint8_t  INS_GyroId;
-volatile uint8_t  INS_Ready;
-volatile uint8_t  INS_CalDone;
-volatile uint16_t INS_CalCnt;
-volatile uint32_t INS_Sample;
-volatile uint8_t  INS_Err;
+volatile uint8_t  INS_AccId;     // 加速度计id
+volatile uint8_t  INS_GyroId;    // 陀螺仪 id
+volatile uint8_t  INS_Ready;     // 1 = 初始化完成，Task 才会读数据
+volatile uint8_t  INS_CalDone;   // 1 = 零偏标定完成
+volatile uint16_t INS_CalCnt;    // 标定已采样拍数
+volatile uint32_t INS_Sample;    // 累计采样拍数，1 kHz 下每秒 +1000
+volatile uint8_t  INS_Err;       // 位标志：1=ID 不对 2=标定时有抖动 4=SPI 异常
 
-volatile int16_t  INS_AccRaw[3];
-volatile int16_t  INS_GyroRaw[3];
-volatile float    INS_Acc[3];
-volatile float    INS_Gyro[3];
-volatile float    INS_Bias[3];
+volatile int16_t  INS_AccRaw[3];   // 加速度计原始值
+volatile int16_t  INS_GyroRaw[3];  // 陀螺原始值
+volatile float    INS_Acc[3];      // 加速度
+volatile float    INS_Gyro[3];     // 角速度
+volatile float    INS_Bias[3];     // 零偏
 
 /* 调试用：两个芯片 0x00~0x0F 寄存器快照，用于判断 SPI 是位错位还是字节错位 */
 volatile uint8_t  INS_AccDump[16];
 volatile uint8_t  INS_GyroDump[16];
 
 static float S_Sum[3];      /* 标定累加 */
-static uint8_t S_Inited;
+static uint8_t S_Inited;    //完成初始化
 
 /* ======================= Mahony 姿态解算 =======================
  * 目的：拿到「世界垂直轴」上的角速度。板子竖直绑在枪架上，体轴 x 指上，
  * pitch 一动 x 轴就离开竖直，-Gyro[0] 不再是世界偏航角速度，必须用重力
  * 方向把陀螺投影到竖直轴上：ω_world = ω·v，v = 世界“上”在体轴系的投影。
  * 无磁力计 → 偏航角靠陀螺积分，零偏偏移会让 INS_WorldYaw 缓慢漂移（正常）。
+ * 陀螺仪得到的值都是绕该轴的角速度
  */
 #define MAHONY_KP        10.0f
 #define MAHONY_KI        0.008f
@@ -205,7 +201,7 @@ static void ins_ahrs_step(float Gyro_X, float Gyro_Y, float Gyro_Z, float Acc_X,
         return;                     /* 收敛期内只跑姿态，不发布积分 */
     }
 
-    INS_WorldYaw += INS_WorldYawRate * MAHONY_DT;
+    INS_WorldYaw += INS_WorldYawRate * MAHONY_DT;   //积分得到角度
     if (INS_WorldYaw >  36000.0f) INS_WorldYaw -= 72000.0f;
     if (INS_WorldYaw < -36000.0f) INS_WorldYaw += 72000.0f;
 
@@ -221,11 +217,7 @@ static void ins_cs(uint8_t Dev_Id, uint8_t Cs_Low)
     BSP_IMU_Cs((Dev_Id == DEV_ACC) ? BSP_IMU_DEV_ACC : BSP_IMU_DEV_GYRO, Cs_Low);
 }
 
-/* 读寄存器时要丢弃的哑字节个数（上电后由 ins_detect_skip() 实测校准）
- * 2026-11-13：实测两个芯片都比原先假设的少 1 个哑字节——
- *   原先 acc=2 / gyro=1，读回 ID = 0x23 / 0x22，且读 0x00~0x0F 时
- *   数据整体错后一个寄存器（陀螺的 0x02~0x07 数据出现在 dump[1..6]），
- *   说明多丢了 1 个字节。默认改成 acc=1 / gyro=0，上电再自动确认。 */
+//由于硬件延迟所需要跳过的字节数
 static uint8_t S_Skip_Acc  = 1u;
 static uint8_t S_Skip_Gyro = 0u;
 

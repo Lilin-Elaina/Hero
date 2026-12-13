@@ -1,16 +1,7 @@
 /**
   ******************************************************************************
   * @file    ins.h
-  * @brief   BMI088 姿态采集（SPI2，双片选）
-  *
-  *  数据来源：达妙 DM-MC02 板载 BMI088
-  *    SPI2 : SCK=PB13  MISO=PC2_C  MOSI=PC1
-  *    CS   : 加速度计=PC0  陀螺=PC3   （低有效）
-  *
-  *  调用方式（1 kHz）：
-  *    main() 初始化后调 INS_Init();
-  *    主循环 1ms 分支里、RC_Control_Task() 之前调 INS_Task();
-  *
+  * @brief   BMI088 姿态采集（SPI2，双片选）  //mc02里的加速度计与陀螺仪是分开的，需要两线片选
   *  注意：BMI088 加速度计上电默认是 I2C 模式，
   *        靠 CS 上的一个上升沿切到 SPI —— INS_Init() 里已经处理。
   ******************************************************************************
@@ -22,6 +13,7 @@
 #include <stdint.h>
 
 /* ---------------- 调试观察量（Ozone 直接写表达式） ---------------- */
+/*用于判断是否读到加速度计与陀螺仪的id，既通信正常*/
 extern volatile uint8_t  INS_AccId;      /* 期望 0x1E */
 extern volatile uint8_t  INS_GyroId;     /* 期望 0x0F */
 
@@ -49,12 +41,13 @@ extern volatile float    INS_PitchDeg;      /* 调试用 */
 extern volatile uint8_t  INS_AhrsReady;     /* 1 = 四元数已收敛 */
 
 /* ---------------- 调试：寄存器快照（0x00~0x0F） ---------------- */
+//用于分析
 extern volatile uint8_t  INS_AccDump[16];   /* [0] 应为 0x1E */
 extern volatile uint8_t  INS_GyroDump[16];  /* [0] 应为 0x0F */
 
 /* ---------------- 接口 ---------------- */
 void INS_Init(void);        /* 初始化 BMI088，失败也会置 INS_Err 并返回 */
-void INS_Task(void);        /* 1 kHz 调用一次 */
+void INS_Task(void);        /* 1 kHz 调用一次 ，获得相应的六轴数据与姿态角*/
 void INS_ResetBias(void);   /* 重新开始零偏标定（静止时调用） */
 
 

@@ -19,9 +19,9 @@ RC_TypeDef RC_Data = {0};
 /* DBUS 收帧队列：静态分配，避免在内核初始化前/堆上创建对象。
  * UART 中断只负责把 18 字节帧拷进队列，RC_Control_Task 里再解析。 */
 #define RC_RX_QUEUE_LEN 8
-static StaticQueue_t s_rc_rx_queue_cb;
-static uint8_t s_rc_rx_queue_buf[RC_RX_QUEUE_LEN * DBUS_FRAME_LEN];
-static QueueHandle_t s_rc_rx_queue = NULL;
+static StaticQueue_t s_rc_rx_queue_cb;   //control block
+static uint8_t s_rc_rx_queue_buf[RC_RX_QUEUE_LEN * DBUS_FRAME_LEN];  //8帧
+static QueueHandle_t s_rc_rx_queue = NULL;   // 队列结构体
 
 volatile uint32_t RC_RXDropCnt = 0;   /* 队列满导致丢弃的帧数 */
 volatile uint32_t RC_IsrCnt = 0;      /* UART 收帧回调次数 */
@@ -36,7 +36,7 @@ void RC_StartReceive(void)
 /* bsp 收到一帧 18 字节后回调到这里（中断上下文） */
 static void DBUS_OnRx(const uint8_t *data, uint16_t len)
 {
-    BaseType_t woken = pdFALSE;
+    BaseType_t woken = pdFALSE; //唤醒变量
 
     if (len < DBUS_FRAME_LEN)
     {
@@ -52,7 +52,7 @@ static void DBUS_OnRx(const uint8_t *data, uint16_t len)
         RC_Decode(data);
         return;
     }
-
+      // 将该帧发送到队列
     if (xQueueSendFromISR(s_rc_rx_queue, data, &woken) == pdPASS)
     {
         RC_QSendCnt++;
@@ -61,15 +61,16 @@ static void DBUS_OnRx(const uint8_t *data, uint16_t len)
     {
         RC_RXDropCnt++;
     }
-
+    //执行被叫醒的任务
     portYIELD_FROM_ISR(woken);
 }
 
 /* 在内核初始化之后、调度器启动之前调用。静态队列不会失败。 */
+//队列初始化
 void RC_QueueInit(void)
 {
     if (s_rc_rx_queue == NULL)
-    {
+    {   //创建队列成功  队列长度为8，每个18字节，存在缓存区并在control block中记录顺序
         s_rc_rx_queue = xQueueCreateStatic(RC_RX_QUEUE_LEN,
                                            DBUS_FRAME_LEN,
                                            s_rc_rx_queue_buf,
@@ -188,12 +189,12 @@ float RC_Norm(uint16_t ch)
 void RC_PollRx(void)
 {
     uint8_t frame[DBUS_FRAME_LEN];
-
+     //队列没建好，退出
     if (s_rc_rx_queue == NULL)
     {
         return;
     }
-
+     //取一个
     while (xQueueReceive(s_rc_rx_queue, frame, 0) == pdPASS)
     {
         RC_Decode(frame);

@@ -107,7 +107,8 @@ int main(void)
   MX_SPI2_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  //关闭模拟开关
+  //关合模拟开关
+  //若不闭合无法使用相应的pc2-c复用数字功能
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PC2, SYSCFG_SWITCH_PC2_CLOSE);
  DJ_Motor_Init();
  FDCAN2_Start();
